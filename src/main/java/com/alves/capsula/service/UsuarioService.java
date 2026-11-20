@@ -43,7 +43,18 @@ public class UsuarioService {
         }
         if (!senhaUsuario.matches(".*[^a-zA-Z0-9].*") || senhaUsuario.contains(" ")) {
         throw new IllegalArgumentException("Use caracteres especiais e não use espaços.");
-        } 
+        }
+        if (!senhaUsuario.matches(".*[A-Z].*")) {
+            throw new IllegalArgumentException("A senha deve conter pelo menos uma letra maiúscula.");
+        }
+
+        if (!senhaUsuario.matches(".*[a-z].*")) {
+            throw new IllegalArgumentException("A senha deve conter pelo menos uma letra minúscula.");
+        }
+
+        if (!senhaUsuario.matches(".*\\d.*")) {
+            throw new IllegalArgumentException("A senha deve conter pelo menos um número.");
+        }
         if(emailJaCadastrado(emailUsuario)){
             throw new SecurityException("Email ja cadastrado");
         }

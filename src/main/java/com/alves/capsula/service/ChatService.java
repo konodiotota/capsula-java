@@ -77,7 +77,6 @@ public class ChatService {
         return chatRepository.findChatsDoUsuario(usuarioAutenticado.getId());
     }
 
-
     public void validarAcessoChat(Long chatId, Usuario usuarioLogado) {
         Usuario usuarioAutenticado = obterUsuarioAutenticado(usuarioLogado);
         Chat chat = chatRepository.findById(validarId(chatId, "Chat"))
