@@ -27,8 +27,8 @@ public class UsuarioRepositoryTest {
         Usuario salvo = usuarioRepository.saveAndFlush(usuario);
         Usuario encontrado = usuarioRepository.findById(salvo.getId()).orElseThrow();
 
-        assertNotNull(encontrado.getId());
-        assertEquals("teste usuario lindo eu", encontrado.getNome());
+        assertNotNull(encontrado.getId());  //verifica se o que encontrou nao seria null
+        assertEquals("teste usuario lindo eu", encontrado.getNome());   //verificar se os dois sao iguais
         assertEquals("teste@teste.teste", encontrado.getEmail());
         assertEquals(PerfilEnum.CLIENTE, encontrado.getPerfil());
 

@@ -35,10 +35,12 @@ public class UsuarioService {
         }
 
         String senhaUsuario= dados.getSenha();
+        if(senhaUsuario == null){
+            throw new IllegalArgumentException("Sem senha do usuario");
+        }
         int tamanhoSenha= senhaUsuario.length();
-        String emailUsuario = dados.getEmail();
 
-        if(senhaUsuario == null || tamanhoSenha < 8 || tamanhoSenha > 50){
+        if(tamanhoSenha < 8 || tamanhoSenha > 50){
             throw new IllegalArgumentException("Sua senha deve conter no minimo 8 caracteres e maximo de 50");
         }
         if (!senhaUsuario.matches(".*[^a-zA-Z0-9].*") || senhaUsuario.contains(" ")) {
@@ -54,9 +56,6 @@ public class UsuarioService {
 
         if (!senhaUsuario.matches(".*\\d.*")) {
             throw new IllegalArgumentException("A senha deve conter pelo menos um número.");
-        }
-        if(emailJaCadastrado(emailUsuario)){
-            throw new SecurityException("Email ja cadastrado");
         }
         Usuario usuario = new Usuario();
         usuario.setNome(dados.getNome());
