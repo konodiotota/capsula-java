@@ -1,12 +1,11 @@
 package com.alves.capsula.repository;
 
-import java.util.Optional;
+import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.alves.capsula.entity.Chat;
 import com.alves.capsula.entity.Mensagem;
 
 public interface MensagemRepository extends JpaRepository<Mensagem, Long>{
-    Optional<Chat> findByChat_IdOrderByCriadoEmAsc(Long chatId);
+    List<Mensagem> findByChat_IdOrderByCriadoEmAsc(Long chatId);
 }

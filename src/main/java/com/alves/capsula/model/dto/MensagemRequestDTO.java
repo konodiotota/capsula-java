@@ -8,7 +8,7 @@ import lombok.Setter;
 @Getter 
 @Setter 
 public class MensagemRequestDTO {
-    @NotBlank
-    @Size(max = 5000)
+    @NotBlank(message = "Mensagem não pode ser em branco")
+    @Size(max = 5000, message = "Maximo de 5000 caracteres na mensagem")
     private String conteudo;
 }
