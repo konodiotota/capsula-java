@@ -61,12 +61,12 @@ Registra eventos relacionados aos chamados, permitindo acompanhar alterações d
 
 - [x] Estrutura inicial das entidades.
 - [x] Criação dos repositories.
-- [ ] Desenvolvimento da camada de serviços.
+- [x] Desenvolvimento da camada de serviços.
 - [ ] Implementação dos controllers e endpoints REST.
-- [ ] Validação dos dados de entrada.
-- [ ] Implementação da autenticação e autorização.
-- [ ] Controle de acesso aos chamados por usuário.
-- [ ] Registro e consulta do histórico de alterações.
+- [x] Validação dos dados de entrada.
+- [x] Implementação da autenticação e autorização.
+- [x] Controle de acesso aos chamados por usuário.
+- [x] Registro e consulta do histórico de alterações.
 - [ ] Testes automatizados.
 
 > O checklist representa o andamento do desenvolvimento e deve ser atualizado conforme cada funcionalidade for implementada e testada.
