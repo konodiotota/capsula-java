@@ -3,6 +3,7 @@ package com.alves.capsula.entity;
 import java.time.LocalDateTime;
 
 import com.alves.capsula.entity.enums.StatusChamadoEnum;
+import com.alves.capsula.entity.enums.StatusSolicitacaoEnum;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -26,7 +27,7 @@ public class SolicitacaoTecnico {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
-    private StatusChamadoEnum status;
+    private StatusSolicitacaoEnum status;
 
     @Column(name="data_solicitacao", nullable = false)
     private LocalDateTime dataSolitacao;

@@ -53,8 +53,8 @@ public class ChamadoService {
 
     @Transactional 
     public Chamado aceitarChamado(Long chamadoId, Usuario usuarioLogado){
-        if(usuarioLogado.getPerfil() != PerfilEnum.ADMINISTRADOR &&
-        usuarioLogado.getPerfil() != PerfilEnum.TECNICO) {
+        if(usuarioLogado.getPerfil() != PerfilEnum.TECNICO && 
+        usuarioLogado.getPerfil() != PerfilEnum.ADMINISTRADOR) {
             throw new SecurityException("Usuario sem permissões");
         }
         if(usuarioLogado == null || usuarioLogado.getId() == null){
@@ -76,12 +76,12 @@ public class ChamadoService {
     
     @Transactional 
     public Chamado iniciarDeslocamento(Long chamadoId, Usuario usuarioLogado){
+        if(usuarioLogado == null || usuarioLogado.getId() == null){
+            throw new AccessDeniedException("Usuario não logado");
+        }
         if(usuarioLogado.getPerfil() != PerfilEnum.ADMINISTRADOR &&
         usuarioLogado.getPerfil() != PerfilEnum.TECNICO) {
             throw new SecurityException("Usuario sem permissões");
-        }
-        if(usuarioLogado == null || usuarioLogado.getId() == null){
-            throw new AccessDeniedException("Usuario não logado");
         }
 
         Chamado chamado = chamadoRepository.findById(chamadoId).orElseThrow(() -> new RuntimeException("Esse chamado não esta disponivel"));
@@ -102,12 +102,12 @@ public class ChamadoService {
 
     @Transactional
     public Chamado setStatusAtendimento(Long chamadoId, Usuario usuarioLogado){
+        if(usuarioLogado == null || usuarioLogado.getId() == null){
+            throw new AccessDeniedException("Usuario não logado");
+        }
         if(usuarioLogado.getPerfil() != PerfilEnum.ADMINISTRADOR &&
         usuarioLogado.getPerfil() != PerfilEnum.TECNICO) {
             throw new SecurityException("Usuario sem permissões");
-        }
-        if(usuarioLogado == null || usuarioLogado.getId() == null){
-            throw new AccessDeniedException("Usuario não logado");
         }
 
         Chamado chamado = chamadoRepository.findById(chamadoId).orElseThrow(() -> new RuntimeException("Esse chamado não esta disponivel"));
@@ -128,12 +128,12 @@ public class ChamadoService {
 
     @Transactional 
     public Chamado finalizarAtendimento(Long chamadoId, Usuario usuarioLogado){
+        if(usuarioLogado == null || usuarioLogado.getId() == null){
+            throw new AccessDeniedException("Usuario não logado");
+        }
         if(usuarioLogado.getPerfil() != PerfilEnum.ADMINISTRADOR &&
         usuarioLogado.getPerfil() != PerfilEnum.TECNICO) {
             throw new SecurityException("Usuario sem permissões");
-        }
-        if(usuarioLogado == null || usuarioLogado.getId() == null){
-            throw new AccessDeniedException("Usuario não logado");
         }
 
         Chamado chamado = chamadoRepository.findById(chamadoId).orElseThrow(() -> new RuntimeException("Esse chamado não esta disponivel"));

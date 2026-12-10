@@ -32,7 +32,7 @@ public class Mensagem {
     private Usuario remetente;
 
     @ManyToOne
-    @JoinColumn(name = "tecnico_id", nullable = false)
+    @JoinColumn(name = "destinatario_id", nullable = false)
     private Usuario destinatario;
 
     @Column(length = 5000)

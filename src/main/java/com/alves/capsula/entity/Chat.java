@@ -8,6 +8,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -21,13 +22,13 @@ public class Chat {
     //representa a conversa relacionado a um chamado
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long Id;
+    private Long id;
 
     @OneToOne
     @JoinColumn(name="chamado_id", nullable = false, unique = true)
     private Chamado chamado;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "tecnico_id", nullable = false)
     private Usuario tecnicoResponsavel;
 
