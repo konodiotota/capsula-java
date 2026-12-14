@@ -19,4 +19,5 @@ public interface HistoricoChamadoRepository
         List<HistoricoChamado> findByChamado_Solicitante_IdAndChamado_Id(
             Long usuarioId, Long chamadoId
         );
+        List<HistoricoChamado> findByChamado_Id(Long chamadoId);
     }

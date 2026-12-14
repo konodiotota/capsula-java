@@ -1,6 +1,8 @@
 package com.alves.capsula.service;
 
 import org.springframework.stereotype.Service;
+
+import com.alves.capsula.repository.ChamadoRepository;
 import com.alves.capsula.repository.HistoricoChamadoRepository;
 
 import jakarta.transaction.Transactional;
@@ -17,22 +19,57 @@ import com.alves.capsula.entity.enums.StatusChamadoEnum;
 @Service
 public class HistoricoChamadoService {
     private final HistoricoChamadoRepository historicoChamadoRepository;
+    private final ChamadoRepository chamadoRepository;
 
-    public HistoricoChamadoService(HistoricoChamadoRepository historicoChamadoRepository){
+    public HistoricoChamadoService(HistoricoChamadoRepository historicoChamadoRepository, ChamadoRepository chamadoRepository){
         this.historicoChamadoRepository = historicoChamadoRepository;
+        this.chamadoRepository = chamadoRepository;
     }
-    public List<HistoricoChamado> buscarPorChamadoId(Long chamado_id){
-        return historicoChamadoRepository.findByChamado_id(chamado_id);
+    private Usuario validarUsuario(Usuario usuarioLogado){
+        if(usuarioLogado == null || usuarioLogado.getId() == null || usuarioLogado.getId() <= 0){
+            throw new IllegalAccessError("Usuario não logado");
+        }
+        return usuarioLogado;
+    }
+
+    public List<HistoricoChamado> buscarPorChamadoId(Long chamadoId, Usuario usuarioLogado) {
+        validarUsuario(usuarioLogado);
+
+        if (chamadoId == null || chamadoId <= 0) {
+            throw new IllegalArgumentException("Chamado inválido");
+        }
+
+        Chamado chamado = chamadoRepository.findById(chamadoId)
+            .orElseThrow(() ->
+                new IllegalArgumentException("Chamado não encontrado"));
+        Long usuarioId = usuarioLogado.getId();
+        boolean ehAdministrador =
+            usuarioLogado.getPerfil() == PerfilEnum.ADMINISTRADOR;
+        boolean ehSolicitante =
+            usuarioId.equals(chamado.getSolicitante().getId());
+        boolean ehTecnico =
+            chamado.getTecnico() != null
+            && usuarioId.equals(chamado.getTecnico().getId());
+        if (!ehAdministrador && !ehSolicitante && !ehTecnico) {
+            throw new SecurityException("Usuario sem permissao para consultar historico");
+        }
+        return historicoChamadoRepository.findByChamado_Id(chamadoId);
     }
 
     public List<HistoricoChamado> listarChamadosStatus(StatusChamadoEnum status, Usuario usuarioLogado){
-        if(usuarioLogado.getPerfil() == PerfilEnum.ADMINISTRADOR || usuarioLogado.getPerfil() == PerfilEnum.TECNICO){
+        if(usuarioLogado == null ||usuarioLogado.getId() == null){
+            throw new SecurityException("Usuario não logado");
+        }
+        if(usuarioLogado.getPerfil() == PerfilEnum.TECNICO || usuarioLogado.getPerfil() == PerfilEnum.ADMINISTRADOR){
             return historicoChamadoRepository.findByStatusNovo(status);
         }
         throw new SecurityException("Perfil não autorizado");
     }
-    //o springsecurity sera responsavel por olhar se o usuario esta logado
+    
     public List<HistoricoChamado> listarMeusChamados(Usuario usuarioLogado){
+        if(usuarioLogado == null ||usuarioLogado.getId() == null){
+            throw new SecurityException("Usuario não logado");
+        }
         List<HistoricoChamado> historico= historicoChamadoRepository.findByChamado_Solicitante_Id(usuarioLogado.getId());
         if (historico.isEmpty()){
             throw new RuntimeException("Nenhum chamado encontrado");
@@ -41,6 +78,9 @@ public class HistoricoChamadoService {
     }
     
     public List<HistoricoChamado> listarChamadosPorIdEUsuario (Usuario usuarioLogado, Long usuarioId){
+        if(usuarioLogado == null ||usuarioLogado.getId() == null){
+            throw new SecurityException("Usuario não logado");
+        }
         if (usuarioLogado.getPerfil() != PerfilEnum.ADMINISTRADOR &&
             usuarioLogado.getPerfil() != PerfilEnum.TECNICO) {
             throw new SecurityException("Perfil não autorizado.");

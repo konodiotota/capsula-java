@@ -2,7 +2,6 @@ package com.alves.capsula.entity;
 
 import java.time.LocalDateTime;
 
-import com.alves.capsula.entity.enums.StatusChamadoEnum;
 import com.alves.capsula.entity.enums.StatusSolicitacaoEnum;
 
 import jakarta.persistence.*;
@@ -30,17 +29,13 @@ public class SolicitacaoTecnico {
     private StatusSolicitacaoEnum status;
 
     @Column(name="data_solicitacao", nullable = false)
-    private LocalDateTime dataSolitacao;
+    private LocalDateTime dataSolicitacao;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name="administrador_id", nullable = false)
+    @JoinColumn(name="administrador_id", nullable = true)
     private Usuario administradorResponsavel;
 
-    @ManyToOne (fetch = FetchType.LAZY)
-    @JoinColumn(name = "administrador_nome", nullable = false)
-    private Usuario nomeAdministradorResponsavel;
-
-    @Column(name="data_decisao", nullable = false)
-    private LocalDateTime data_decisao;
+    @Column(name="data_decisao", nullable = true)
+    private LocalDateTime dataDecisao;
 
 }

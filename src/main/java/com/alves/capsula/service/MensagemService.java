@@ -54,7 +54,7 @@ public class MensagemService {
     }
 
     private Long validarId(Long id, String recurso){
-        if(id <= 0 || id == null){
+        if(id == null || id <= 0 ){
             throw new IllegalArgumentException(recurso + " inválido");
         }
         return id;
@@ -96,7 +96,7 @@ public class MensagemService {
         }
     }
 
-    public Mensagem enviarMensagem(Long chamadoId, String conteudo, Usuario usuarioLogado, MensagemRequestDTO dados){
+    public Mensagem enviarMensagem(Long chamadoId, Usuario usuarioLogado, MensagemRequestDTO dados){
 
         validarUsuario(usuarioLogado);
 
@@ -111,7 +111,7 @@ public class MensagemService {
 
         mensagem.setChat(chat);
         mensagem.setRemetente(usuarioLogado);
-        mensagem.setConteudo(conteudo);
+        mensagem.setConteudo(dados.getConteudo().trim());
         mensagem.setCriadoEm(LocalDateTime.now());
 
         if(usuarioLogado.getId().equals(chat.getTecnicoResponsavel().getId())){
