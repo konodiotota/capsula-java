@@ -9,7 +9,7 @@ import com.alves.capsula.entity.enums.StatusSolicitacaoEnum;
 
 public interface SolicitacaoTecnicoRepository 
     extends JpaRepository<SolicitacaoTecnico,Long>{
-        boolean existsByUsuario_idAndStatus(
+        boolean existsByUsuario_IdAndStatus(
             Long usuario_id,
             StatusSolicitacaoEnum status
         );
@@ -18,5 +18,5 @@ public interface SolicitacaoTecnicoRepository
             Long usuario_id,
             StatusSolicitacaoEnum status
         );
-        
+        List<SolicitacaoTecnico> findByStatusOrderByDataSolicitacaoAsc(StatusSolicitacaoEnum status);
     }
