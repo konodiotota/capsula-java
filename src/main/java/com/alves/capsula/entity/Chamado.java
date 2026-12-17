@@ -11,8 +11,7 @@ import jakarta.persistence.*;
 @Getter
 @Setter
 @NoArgsConstructor
-@Entity 
-
+@Entity
 public class Chamado {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) 

@@ -5,9 +5,9 @@ import java.util.Optional;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.alves.capsula.dto.usuario.UsuarioCadastroRequestDTO;
 import com.alves.capsula.entity.Usuario;
 import com.alves.capsula.entity.enums.PerfilEnum;
-import com.alves.capsula.model.dto.UsuarioCadastroRequestDTO;
 import com.alves.capsula.repository.UsuarioRepository;
 
 @Service 

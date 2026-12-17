@@ -4,8 +4,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import com.alves.capsula.dto.usuario.UsuarioCadastroRequestDTO;
 import com.alves.capsula.entity.Usuario;
-import com.alves.capsula.model.dto.UsuarioCadastroRequestDTO;
 import com.alves.capsula.service.UsuarioService;
 
 @SpringBootTest 

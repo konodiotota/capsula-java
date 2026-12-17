@@ -1,0 +1,614 @@
+{
+  ".claude/skills/vulnerability-scanner/scripts/security_scan.py": {
+    "mtime": 1794956860.7669034,
+    "seen": 1797381376.0423799,
+    "ast_hash": "50c0e7a44ad07394eda503ca81451ae7",
+    "semantic_hash": "50c0e7a44ad07394eda503ca81451ae7"
+  },
+  "frontend/analysis_options.yaml": {
+    "mtime": 1795101577.5775764,
+    "seen": 1797381376.0423858,
+    "ast_hash": "eb8386e451b533d54847190ff65caf86",
+    "semantic_hash": "eb8386e451b533d54847190ff65caf86"
+  },
+  "frontend/android/app/build.gradle.kts": {
+    "mtime": 1795101575.9320514,
+    "seen": 1797381376.0423887,
+    "ast_hash": "af93452fd12ef923827260d599b0ff59",
+    "semantic_hash": "af93452fd12ef923827260d599b0ff59"
+  },
+  "frontend/android/app/src/main/kotlin/com/alves/capsula_frontend/MainActivity.kt": {
+    "mtime": 1795101575.9391687,
+    "seen": 1797381376.0423903,
+    "ast_hash": "30b45c2f1a25f62f9ca51f1f306d33dd",
+    "semantic_hash": "30b45c2f1a25f62f9ca51f1f306d33dd"
+  },
+  "frontend/android/build.gradle.kts": {
+    "mtime": 1795101575.9467516,
+    "seen": 1797381376.0423918,
+    "ast_hash": "803fe22651fbe96ed401eb0b66a492d1",
+    "semantic_hash": "803fe22651fbe96ed401eb0b66a492d1"
+  },
+  "frontend/android/settings.gradle.kts": {
+    "mtime": 1795101576.0653996,
+    "seen": 1797381376.0423927,
+    "ast_hash": "d9fefeb5e0c2e5bc5687171fc90c836f",
+    "semantic_hash": "d9fefeb5e0c2e5bc5687171fc90c836f"
+  },
+  "frontend/ios/RunnerTests/RunnerTests.swift": {
+    "mtime": 1795101576.3034072,
+    "seen": 1797381376.0423944,
+    "ast_hash": "5ffccf0d905ef45162b138366e5ddb82",
+    "semantic_hash": "5ffccf0d905ef45162b138366e5ddb82"
+  },
+  "frontend/ios/Runner/AppDelegate.swift": {
+    "mtime": 1795100055.3742447,
+    "seen": 1797381376.0423956,
+    "ast_hash": "9e1de9c329a3fe4931876063de95132b",
+    "semantic_hash": "9e1de9c329a3fe4931876063de95132b"
+  },
+  "frontend/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json": {
+    "mtime": 1795100055.3752515,
+    "seen": 1797381376.042397,
+    "ast_hash": "31a08e429403e265cabfb31b3d65f049",
+    "semantic_hash": "31a08e429403e265cabfb31b3d65f049"
+  },
+  "frontend/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json": {
+    "mtime": 1795100055.3818996,
+    "seen": 1797381376.0423982,
+    "ast_hash": "b9e927ac17345f2d5f052fe68a3487f9",
+    "semantic_hash": "b9e927ac17345f2d5f052fe68a3487f9"
+  },
+  "frontend/ios/Runner/Runner-Bridging-Header.h": {
+    "mtime": 1795100055.3875747,
+    "seen": 1797381376.0423992,
+    "ast_hash": "7ad7b5cea096132de13ba526b2b9efbe",
+    "semantic_hash": "7ad7b5cea096132de13ba526b2b9efbe"
+  },
+  "frontend/ios/Runner/SceneDelegate.swift": {
+    "mtime": 1795100055.3875747,
+    "seen": 1797381376.0424006,
+    "ast_hash": "0c3e86af131f6a9e547c80b5ed058914",
+    "semantic_hash": "0c3e86af131f6a9e547c80b5ed058914"
+  },
+  "frontend/lib/app/dados.dart": {
+    "mtime": 1795126697.2006214,
+    "seen": 1797381376.0424018,
+    "ast_hash": "2e40cdd50ffbe44a5ca02b75005b1531",
+    "semantic_hash": "2e40cdd50ffbe44a5ca02b75005b1531"
+  },
+  "frontend/lib/app/sessao.dart": {
+    "mtime": 1795103114.7116485,
+    "seen": 1797381376.0424027,
+    "ast_hash": "be97f964cdbd5180a37a6202830adad7",
+    "semantic_hash": "be97f964cdbd5180a37a6202830adad7"
+  },
+  "frontend/lib/domain/capsula_gateway.dart": {
+    "mtime": 1795101634.064591,
+    "seen": 1797381376.0424042,
+    "ast_hash": "a9ebef5a5db46d78c2dc985ff722ff30",
+    "semantic_hash": "a9ebef5a5db46d78c2dc985ff722ff30"
+  },
+  "frontend/lib/domain/models.dart": {
+    "mtime": 1795101633.9412706,
+    "seen": 1797381376.0424051,
+    "ast_hash": "b585fa92f22e893667f8a6dbf8641c72",
+    "semantic_hash": "b585fa92f22e893667f8a6dbf8641c72"
+  },
+  "frontend/lib/domain/regras.dart": {
+    "mtime": 1795101633.9929867,
+    "seen": 1797381376.0424063,
+    "ast_hash": "ab99fca9a6f4932835896b7a69857dcd",
+    "semantic_hash": "ab99fca9a6f4932835896b7a69857dcd"
+  },
+  "frontend/lib/features/auth/auth_page.dart": {
+    "mtime": 1795129510.742023,
+    "seen": 1797381376.0424075,
+    "ast_hash": "c06072ebbb1ccc105e59400d95f5953b",
+    "semantic_hash": "c06072ebbb1ccc105e59400d95f5953b"
+  },
+  "frontend/lib/features/chamados/chamado_detalhe.dart": {
+    "mtime": 1795129423.2863672,
+    "seen": 1797381376.0424087,
+    "ast_hash": "514698e06e9467edb1abe60f9103ec15",
+    "semantic_hash": "514698e06e9467edb1abe60f9103ec15"
+  },
+  "frontend/lib/features/chamados/chamados_page.dart": {
+    "mtime": 1795129510.7541494,
+    "seen": 1797381376.0424097,
+    "ast_hash": "3da1ab8628c4b0faf01b0b034c3a24b3",
+    "semantic_hash": "3da1ab8628c4b0faf01b0b034c3a24b3"
+  },
+  "frontend/lib/features/chamados/novo_chamado_page.dart": {
+    "mtime": 1795129423.2879572,
+    "seen": 1797381376.0424109,
+    "ast_hash": "4eadc9fd344483815faf993ad743f5be",
+    "semantic_hash": "4eadc9fd344483815faf993ad743f5be"
+  },
+  "frontend/lib/features/chat/chats_page.dart": {
+    "mtime": 1795128668.4916654,
+    "seen": 1797381376.042412,
+    "ast_hash": "bb68079c9c22f46c167818c517b37106",
+    "semantic_hash": "bb68079c9c22f46c167818c517b37106"
+  },
+  "frontend/lib/features/chat/conversa_view.dart": {
+    "mtime": 1795129423.2884789,
+    "seen": 1797381376.0424135,
+    "ast_hash": "b26bcc51c4d8350e479291d6138ad7b8",
+    "semantic_hash": "b26bcc51c4d8350e479291d6138ad7b8"
+  },
+  "frontend/lib/features/conta/conta_page.dart": {
+    "mtime": 1795129509.7374706,
+    "seen": 1797381376.042415,
+    "ast_hash": "5e84cc40c163fa3b38864528776e1fa7",
+    "semantic_hash": "5e84cc40c163fa3b38864528776e1fa7"
+  },
+  "frontend/lib/features/mapa/map_integration_slot.dart": {
+    "mtime": 1795129510.8005264,
+    "seen": 1797381376.0424159,
+    "ast_hash": "c5362d1a2e563e8698c94ac9b96273ff",
+    "semantic_hash": "c5362d1a2e563e8698c94ac9b96273ff"
+  },
+  "frontend/lib/features/shell/app_shell.dart": {
+    "mtime": 1795129510.809036,
+    "seen": 1797381376.042417,
+    "ast_hash": "805dd728f52b2f13b7f54c78f6a5f234",
+    "semantic_hash": "805dd728f52b2f13b7f54c78f6a5f234"
+  },
+  "frontend/lib/main.dart": {
+    "mtime": 1795129510.8147657,
+    "seen": 1797381376.0424182,
+    "ast_hash": "5959ed487451c9c5d25539421e707ed1",
+    "semantic_hash": "5959ed487451c9c5d25539421e707ed1"
+  },
+  "frontend/lib/shared/formatadores.dart": {
+    "mtime": 1795126697.2615745,
+    "seen": 1797381376.0424194,
+    "ast_hash": "3900a565bca1fd4ecadb7f5e084c481b",
+    "semantic_hash": "3900a565bca1fd4ecadb7f5e084c481b"
+  },
+  "frontend/lib/shared/widgets/botao_tema.dart": {
+    "mtime": 1795129510.8247833,
+    "seen": 1797381376.0424204,
+    "ast_hash": "8321737994b316d325e426bcba3b4150",
+    "semantic_hash": "8321737994b316d325e426bcba3b4150"
+  },
+  "frontend/lib/shared/widgets/feedback.dart": {
+    "mtime": 1795129510.827397,
+    "seen": 1797381376.0424216,
+    "ast_hash": "622a34b789ca0fb421ad9ff637de5af5",
+    "semantic_hash": "622a34b789ca0fb421ad9ff637de5af5"
+  },
+  "frontend/lib/shared/widgets/fundo_animado.dart": {
+    "mtime": 1795129510.8312485,
+    "seen": 1797381376.0424228,
+    "ast_hash": "3c929bc0f8440114d0e4078d7c7b9094",
+    "semantic_hash": "3c929bc0f8440114d0e4078d7c7b9094"
+  },
+  "frontend/lib/shared/widgets/marca.dart": {
+    "mtime": 1795129576.6305583,
+    "seen": 1797381376.0424237,
+    "ast_hash": "e881f06dda15e1b6b15ebc6e6d19ed32",
+    "semantic_hash": "e881f06dda15e1b6b15ebc6e6d19ed32"
+  },
+  "frontend/lib/shared/widgets/painel.dart": {
+    "mtime": 1795129510.843188,
+    "seen": 1797381376.042425,
+    "ast_hash": "e6a2eb0bf7a49ae28999554f9167344a",
+    "semantic_hash": "e6a2eb0bf7a49ae28999554f9167344a"
+  },
+  "frontend/lib/shared/widgets/rota_chamado.dart": {
+    "mtime": 1795129510.847892,
+    "seen": 1797381376.0424259,
+    "ast_hash": "aee74413ed84d082616536fd869648ea",
+    "semantic_hash": "aee74413ed84d082616536fd869648ea"
+  },
+  "frontend/lib/theme/capsula_theme.dart": {
+    "mtime": 1795129510.8556845,
+    "seen": 1797381376.042427,
+    "ast_hash": "ac1d9168890d6cc693f39b873bce249f",
+    "semantic_hash": "ac1d9168890d6cc693f39b873bce249f"
+  },
+  "frontend/lib/theme/tema_scope.dart": {
+    "mtime": 1795129488.8907614,
+    "seen": 1797381376.0424285,
+    "ast_hash": "ba5a7f00425c4d860b6535646560951a",
+    "semantic_hash": "ba5a7f00425c4d860b6535646560951a"
+  },
+  "frontend/linux/flutter/generated_plugin_registrant.cc": {
+    "mtime": 1795101577.7376213,
+    "seen": 1797381376.0424294,
+    "ast_hash": "d07afe003d5837167bdd357d593f20a0",
+    "semantic_hash": "d07afe003d5837167bdd357d593f20a0"
+  },
+  "frontend/linux/flutter/generated_plugin_registrant.h": {
+    "mtime": 1795101577.7355793,
+    "seen": 1797381376.0424306,
+    "ast_hash": "d295462c9da9f7fef22dc86c34492318",
+    "semantic_hash": "d295462c9da9f7fef22dc86c34492318"
+  },
+  "frontend/linux/runner/main.cc": {
+    "mtime": 1795100055.392117,
+    "seen": 1797381376.0424316,
+    "ast_hash": "539395bcd63dba20afed0838d136189f",
+    "semantic_hash": "539395bcd63dba20afed0838d136189f"
+  },
+  "frontend/linux/runner/my_application.cc": {
+    "mtime": 1795101576.351972,
+    "seen": 1797381376.0424328,
+    "ast_hash": "ff5b03167d78bcd5fe0c0d72e5067128",
+    "semantic_hash": "ff5b03167d78bcd5fe0c0d72e5067128"
+  },
+  "frontend/linux/runner/my_application.h": {
+    "mtime": 1795100055.393634,
+    "seen": 1797381376.0424337,
+    "ast_hash": "ffa1a7c0a2ad45a2c14a921596516ff8",
+    "semantic_hash": "ffa1a7c0a2ad45a2c14a921596516ff8"
+  },
+  "frontend/macos/Flutter/GeneratedPluginRegistrant.swift": {
+    "mtime": 1795101577.7503252,
+    "seen": 1797381376.042435,
+    "ast_hash": "c840bc53b61279c2fb631741134c2ed7",
+    "semantic_hash": "c840bc53b61279c2fb631741134c2ed7"
+  },
+  "frontend/macos/RunnerTests/RunnerTests.swift": {
+    "mtime": 1795101576.6133938,
+    "seen": 1797381376.042436,
+    "ast_hash": "e680c577ba8909e24b1a2285f33d241c",
+    "semantic_hash": "e680c577ba8909e24b1a2285f33d241c"
+  },
+  "frontend/macos/Runner/AppDelegate.swift": {
+    "mtime": 1795100055.4022906,
+    "seen": 1797381376.0424376,
+    "ast_hash": "4b52e0b89ebfef9baf45b04548c463d6",
+    "semantic_hash": "4b52e0b89ebfef9baf45b04548c463d6"
+  },
+  "frontend/macos/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json": {
+    "mtime": 1795100055.403806,
+    "seen": 1797381376.042439,
+    "ast_hash": "1d48e925145d4b573a3b5d7960a1c585",
+    "semantic_hash": "1d48e925145d4b573a3b5d7960a1c585"
+  },
+  "frontend/macos/Runner/MainFlutterWindow.swift": {
+    "mtime": 1795100055.4124455,
+    "seen": 1797381376.04244,
+    "ast_hash": "93c22dae2d93f3dc1402e121901f582b",
+    "semantic_hash": "93c22dae2d93f3dc1402e121901f582b"
+  },
+  "frontend/pubspec.yaml": {
+    "mtime": 1795128911.1615014,
+    "seen": 1797381376.042441,
+    "ast_hash": "07020ec7b4fbee30fda937b5c00c89cf",
+    "semantic_hash": "07020ec7b4fbee30fda937b5c00c89cf"
+  },
+  "frontend/test/fontes_de_teste.dart": {
+    "mtime": 1795128911.1620164,
+    "seen": 1797381376.0424423,
+    "ast_hash": "d05a3744f92fc2557326932bd8e25b72",
+    "semantic_hash": "d05a3744f92fc2557326932bd8e25b72"
+  },
+  "frontend/test/gateway_de_teste.dart": {
+    "mtime": 1795129576.6456988,
+    "seen": 1797381376.0424435,
+    "ast_hash": "44f2b18be92f3dfc1c46c0cd09744bf7",
+    "semantic_hash": "44f2b18be92f3dfc1c46c0cd09744bf7"
+  },
+  "frontend/test/widget_test.dart": {
+    "mtime": 1795129576.6483014,
+    "seen": 1797381376.0424447,
+    "ast_hash": "2f510f953da113f6bfe7426b218091dd",
+    "semantic_hash": "2f510f953da113f6bfe7426b218091dd"
+  },
+  "frontend/web/manifest.json": {
+    "mtime": 1795128949.023862,
+    "seen": 1797381376.042446,
+    "ast_hash": "22078d72ebc30ae73a35e3030bbf033c",
+    "semantic_hash": "22078d72ebc30ae73a35e3030bbf033c"
+  },
+  "frontend/windows/flutter/generated_plugin_registrant.cc": {
+    "mtime": 1795101577.7431948,
+    "seen": 1797381376.042447,
+    "ast_hash": "a8f91348d8d9090f22ec69d597c41e1f",
+    "semantic_hash": "a8f91348d8d9090f22ec69d597c41e1f"
+  },
+  "frontend/windows/flutter/generated_plugin_registrant.h": {
+    "mtime": 1795101577.7421875,
+    "seen": 1797381376.042448,
+    "ast_hash": "0ea33875f9f8e118f9c2ded03e2e2835",
+    "semantic_hash": "0ea33875f9f8e118f9c2ded03e2e2835"
+  },
+  "frontend/windows/runner/flutter_window.cpp": {
+    "mtime": 1795100055.4240985,
+    "seen": 1797381376.0424492,
+    "ast_hash": "2f463f9b7da67a2d692a012f9ea85e0c",
+    "semantic_hash": "2f463f9b7da67a2d692a012f9ea85e0c"
+  },
+  "frontend/windows/runner/flutter_window.h": {
+    "mtime": 1795100055.4240985,
+    "seen": 1797381376.0424502,
+    "ast_hash": "7defcc89d4a26d56e801241d624d48fb",
+    "semantic_hash": "7defcc89d4a26d56e801241d624d48fb"
+  },
+  "frontend/windows/runner/main.cpp": {
+    "mtime": 1795101576.7306118,
+    "seen": 1797381376.0424514,
+    "ast_hash": "077dd1a80ca61e5ab91d42d7acd0be93",
+    "semantic_hash": "077dd1a80ca61e5ab91d42d7acd0be93"
+  },
+  "frontend/windows/runner/resource.h": {
+    "mtime": 1795100055.425614,
+    "seen": 1797381376.0424528,
+    "ast_hash": "1ade5dd15e613479a15e8832ed276f2b",
+    "semantic_hash": "1ade5dd15e613479a15e8832ed276f2b"
+  },
+  "frontend/windows/runner/utils.cpp": {
+    "mtime": 1795100055.4266994,
+    "seen": 1797381376.042454,
+    "ast_hash": "e18900a4c2c2962ad732d3b83f0396b9",
+    "semantic_hash": "e18900a4c2c2962ad732d3b83f0396b9"
+  },
+  "frontend/windows/runner/utils.h": {
+    "mtime": 1795100055.4282284,
+    "seen": 1797381376.042455,
+    "ast_hash": "fd81e143f5614eb6fd75efe539002853",
+    "semantic_hash": "fd81e143f5614eb6fd75efe539002853"
+  },
+  "frontend/windows/runner/win32_window.cpp": {
+    "mtime": 1795100055.4282284,
+    "seen": 1797381376.0424564,
+    "ast_hash": "571eb8234dbc2661be03aa5f2a4d2fca",
+    "semantic_hash": "571eb8234dbc2661be03aa5f2a4d2fca"
+  },
+  "frontend/windows/runner/win32_window.h": {
+    "mtime": 1795100055.4282284,
+    "seen": 1797381376.042457,
+    "ast_hash": "7569387d58711ab975940f4df3b4bcda",
+    "semantic_hash": "7569387d58711ab975940f4df3b4bcda"
+  },
+  "mvnw": {
+    "mtime": 1791998681.961,
+    "seen": 1797381376.0424583,
+    "ast_hash": "ab50dd89da7da2346b28003352eeeeeb",
+    "semantic_hash": "ab50dd89da7da2346b28003352eeeeeb"
+  },
+  "pom.xml": {
+    "mtime": 1795136638.372141,
+    "seen": 1797381376.0424595,
+    "ast_hash": "1f4a8b3c9ce96e6a3732ca04df08ca2d",
+    "semantic_hash": "1f4a8b3c9ce96e6a3732ca04df08ca2d"
+  },
+  "src/main/java/com/alves/capsula/CapsulaApplication.java": {
+    "mtime": 1791998682.211,
+    "seen": 1797381376.0424604,
+    "ast_hash": "4d70e36758f4e17cc46e1a060e670e1c",
+    "semantic_hash": "4d70e36758f4e17cc46e1a060e670e1c"
+  },
+  "src/main/java/com/alves/capsula/config/Securityconfig.java": {
+    "mtime": 1792877842.367,
+    "seen": 1797381376.0424616,
+    "ast_hash": "0977fbc7dda8265e6fd69b5be3d6576f",
+    "semantic_hash": "0977fbc7dda8265e6fd69b5be3d6576f"
+  },
+  "src/main/java/com/alves/capsula/controller/AutenticacaoController.java": {
+    "mtime": 1796941050.8402946,
+    "seen": 1797381376.0424628,
+    "ast_hash": "2f7c32946aca35e6f0b98b92d9b71cc8",
+    "semantic_hash": "2f7c32946aca35e6f0b98b92d9b71cc8"
+  },
+  "src/main/java/com/alves/capsula/controller/UsuarioController.java": {
+    "mtime": 1794271659.512,
+    "seen": 1797381376.042464,
+    "ast_hash": "976a8afb9aaef71eb30e5a3eeda22264",
+    "semantic_hash": "976a8afb9aaef71eb30e5a3eeda22264"
+  },
+  "src/main/java/com/alves/capsula/entity/Chamado.java": {
+    "mtime": 1794867645.084721,
+    "seen": 1797381376.042465,
+    "ast_hash": "764fe6d25cbaad3222510ee0acd9f41d",
+    "semantic_hash": "764fe6d25cbaad3222510ee0acd9f41d"
+  },
+  "src/main/java/com/alves/capsula/entity/Chat.java": {
+    "mtime": 1796941050.8418107,
+    "seen": 1797381376.0424664,
+    "ast_hash": "86cd4a273051ed8151117e413df9c61d",
+    "semantic_hash": "86cd4a273051ed8151117e413df9c61d"
+  },
+  "src/main/java/com/alves/capsula/entity/HistoricoChamado.java": {
+    "mtime": 1794867642.4121604,
+    "seen": 1797381376.0424674,
+    "ast_hash": "979273b183622462af30c7690dcd8226",
+    "semantic_hash": "979273b183622462af30c7690dcd8226"
+  },
+  "src/main/java/com/alves/capsula/entity/Mensagem.java": {
+    "mtime": 1796941050.8433256,
+    "seen": 1797381376.0424685,
+    "ast_hash": "bace17fad23da6edbaa9e1367c09789b",
+    "semantic_hash": "bace17fad23da6edbaa9e1367c09789b"
+  },
+  "src/main/java/com/alves/capsula/entity/SolicitacaoTecnico.java": {
+    "mtime": 1797206774.0427186,
+    "seen": 1797381376.0424697,
+    "ast_hash": "17934ec9d9a532e7daf1aeeb293a7747",
+    "semantic_hash": "17934ec9d9a532e7daf1aeeb293a7747"
+  },
+  "src/main/java/com/alves/capsula/entity/Usuario.java": {
+    "mtime": 1796941050.8448365,
+    "seen": 1797381376.042471,
+    "ast_hash": "efc4de1deff34c8dd3955616f258f21d",
+    "semantic_hash": "efc4de1deff34c8dd3955616f258f21d"
+  },
+  "src/main/java/com/alves/capsula/entity/enums/PerfilEnum.java": {
+    "mtime": 1794867662.8952055,
+    "seen": 1797381376.042472,
+    "ast_hash": "dc25606c28ab35b9c16b9537ac162a21",
+    "semantic_hash": "dc25606c28ab35b9c16b9537ac162a21"
+  },
+  "src/main/java/com/alves/capsula/entity/enums/PrioridadeEnum.java": {
+    "mtime": 1794867645.169513,
+    "seen": 1797381376.0424736,
+    "ast_hash": "787f527ce87124197fad1d5af2532d7f",
+    "semantic_hash": "787f527ce87124197fad1d5af2532d7f"
+  },
+  "src/main/java/com/alves/capsula/entity/enums/StatusChamadoEnum.java": {
+    "mtime": 1794867642.5432599,
+    "seen": 1797381376.0424745,
+    "ast_hash": "ebed42c80d487364f9ecccb8ef573116",
+    "semantic_hash": "ebed42c80d487364f9ecccb8ef573116"
+  },
+  "src/main/java/com/alves/capsula/entity/enums/StatusSolicitacaoEnum.java": {
+    "mtime": 1794867640.76332,
+    "seen": 1797381376.0424755,
+    "ast_hash": "3bcdea98718afe62b3e290b31396383c",
+    "semantic_hash": "3bcdea98718afe62b3e290b31396383c"
+  },
+  "src/main/java/com/alves/capsula/model/dto/ChamadoRequestDTO.java": {
+    "mtime": 1794927325.2948873,
+    "seen": 1797381376.042477,
+    "ast_hash": "a8bd51702203b619e0cc4f1882facce3",
+    "semantic_hash": "a8bd51702203b619e0cc4f1882facce3"
+  },
+  "src/main/java/com/alves/capsula/model/dto/ChatResponseDTO.java": {
+    "mtime": 1794927597.0466666,
+    "seen": 1797381376.0424778,
+    "ast_hash": "af293edb437f3acf5a07044fd84a2738",
+    "semantic_hash": "af293edb437f3acf5a07044fd84a2738"
+  },
+  "src/main/java/com/alves/capsula/model/dto/HistoricoChamadoResponseDTO.java": {
+    "mtime": 1794927198.753055,
+    "seen": 1797381376.0424793,
+    "ast_hash": "fe1fb6e06b56a023612ee1372ca07f17",
+    "semantic_hash": "fe1fb6e06b56a023612ee1372ca07f17"
+  },
+  "src/main/java/com/alves/capsula/model/dto/MensagemRequestDTO.java": {
+    "mtime": 1796162708.3514452,
+    "seen": 1797381376.0424807,
+    "ast_hash": "7ad8a0b00669e3ac1f6e39c6a55d0023",
+    "semantic_hash": "7ad8a0b00669e3ac1f6e39c6a55d0023"
+  },
+  "src/main/java/com/alves/capsula/model/dto/MensagemResponseDTO.java": {
+    "mtime": 1794926958.1263156,
+    "seen": 1797381376.042482,
+    "ast_hash": "8aebf8bc0f93fc0584bd1df43cddf2dc",
+    "semantic_hash": "8aebf8bc0f93fc0584bd1df43cddf2dc"
+  },
+  "src/main/java/com/alves/capsula/model/dto/SolicitacaoTecnicoResponseDTO.java": {
+    "mtime": 1797296387.1725233,
+    "seen": 1797381376.0424829,
+    "ast_hash": "b1e51de28220adabb6de3940f1e5581b",
+    "semantic_hash": "b1e51de28220adabb6de3940f1e5581b"
+  },
+  "src/main/java/com/alves/capsula/model/dto/UsuarioCadastroRequestDTO.java": {
+    "mtime": 1795209198.0209699,
+    "seen": 1797381376.0424843,
+    "ast_hash": "3b362073715e879dd621cb7daea25383",
+    "semantic_hash": "3b362073715e879dd621cb7daea25383"
+  },
+  "src/main/java/com/alves/capsula/repository/ChamadoRepository.java": {
+    "mtime": 1794867642.41064,
+    "seen": 1797381376.0424852,
+    "ast_hash": "95a74071bb4f20731ad30793cda49303",
+    "semantic_hash": "95a74071bb4f20731ad30793cda49303"
+  },
+  "src/main/java/com/alves/capsula/repository/ChatRepository.java": {
+    "mtime": 1794957585.4042695,
+    "seen": 1797381376.0424862,
+    "ast_hash": "c01fee2ece3eeff00f157cd4f4ccb9c0",
+    "semantic_hash": "c01fee2ece3eeff00f157cd4f4ccb9c0"
+  },
+  "src/main/java/com/alves/capsula/repository/HistoricoChamadoRepository.java": {
+    "mtime": 1797208939.5830476,
+    "seen": 1797381376.0424886,
+    "ast_hash": "e56efbc3828f688a4cacc4d0140a9f7f",
+    "semantic_hash": "e56efbc3828f688a4cacc4d0140a9f7f"
+  },
+  "src/main/java/com/alves/capsula/repository/MensagemRepository.java": {
+    "mtime": 1796176205.1370637,
+    "seen": 1797381376.0424895,
+    "ast_hash": "fb679186eea9138029b80f30fcd5d1e6",
+    "semantic_hash": "fb679186eea9138029b80f30fcd5d1e6"
+  },
+  "src/main/java/com/alves/capsula/repository/SolicitacaoTecnicoRepository.java": {
+    "mtime": 1797292704.9478393,
+    "seen": 1797381376.042491,
+    "ast_hash": "060f4a410eea8dfd1b227cdf7b1f2d7a",
+    "semantic_hash": "060f4a410eea8dfd1b227cdf7b1f2d7a"
+  },
+  "src/main/java/com/alves/capsula/repository/UsuarioRepository.java": {
+    "mtime": 1795133659.8243759,
+    "seen": 1797381376.042492,
+    "ast_hash": "f5d584819006a7d033cf58800fe12384",
+    "semantic_hash": "f5d584819006a7d033cf58800fe12384"
+  },
+  "src/main/java/com/alves/capsula/service/ChamadoService.java": {
+    "mtime": 1796941050.8448365,
+    "seen": 1797381376.0424929,
+    "ast_hash": "2c91f08cf91c1baa65d8fb24eedab1b1",
+    "semantic_hash": "2c91f08cf91c1baa65d8fb24eedab1b1"
+  },
+  "src/main/java/com/alves/capsula/service/ChatService.java": {
+    "mtime": 1795138055.6345391,
+    "seen": 1797381376.042494,
+    "ast_hash": "26f339571f907b5c1403fec930279b3b",
+    "semantic_hash": "26f339571f907b5c1403fec930279b3b"
+  },
+  "src/main/java/com/alves/capsula/service/HistoricoChamadoService.java": {
+    "mtime": 1797208998.3707042,
+    "seen": 1797381376.0424953,
+    "ast_hash": "d62a7c411b424ca5ffbafc4cae6c44f4",
+    "semantic_hash": "d62a7c411b424ca5ffbafc4cae6c44f4"
+  },
+  "src/main/java/com/alves/capsula/service/MensagemService.java": {
+    "mtime": 1797207533.6244135,
+    "seen": 1797381376.0424964,
+    "ast_hash": "ab913886275b816ba81e65bfc2baadcf",
+    "semantic_hash": "ab913886275b816ba81e65bfc2baadcf"
+  },
+  "src/main/java/com/alves/capsula/service/SolicitacaoTecnicoService.java": {
+    "mtime": 1797380946.231778,
+    "seen": 1797381376.0424976,
+    "ast_hash": "b5f29f497bbe11feca407543e7b695be",
+    "semantic_hash": "b5f29f497bbe11feca407543e7b695be"
+  },
+  "src/main/java/com/alves/capsula/service/UsuarioService.java": {
+    "mtime": 1795739266.2717545,
+    "seen": 1797381376.0424988,
+    "ast_hash": "ed8891a38b6997621c063ab932bddb4f",
+    "semantic_hash": "ed8891a38b6997621c063ab932bddb4f"
+  },
+  "src/test/java/com/alves/capsula/CapsulaApplicationTests.java": {
+    "mtime": 1791998682.086,
+    "seen": 1797381376.0424995,
+    "ast_hash": "729931fae61693be888daf4ed6f1b88e",
+    "semantic_hash": "729931fae61693be888daf4ed6f1b88e"
+  },
+  "src/test/java/com/alves/capsula/UsuarioRepositoryTest.java": {
+    "mtime": 1795183934.7713966,
+    "seen": 1797381376.042501,
+    "ast_hash": "68c208a1ed820ac370815877d7feefc0",
+    "semantic_hash": "68c208a1ed820ac370815877d7feefc0"
+  },
+  "src/test/java/com/alves/capsula/UsuarioServiceTest.java": {
+    "mtime": 1795209554.717023,
+    "seen": 1797381376.042502,
+    "ast_hash": "c375f364349ce7b7120e86b60b563216",
+    "semantic_hash": "c375f364349ce7b7120e86b60b563216"
+  },
+  "frontend/README.md": {
+    "mtime": 1795103488.9069722,
+    "seen": 1797381376.042503,
+    "ast_hash": "0ac485695d26833c0f9411caf8e03d37",
+    "semantic_hash": "0ac485695d26833c0f9411caf8e03d37"
+  },
+  "frontend/web/index.html": {
+    "mtime": 1795101576.6672294,
+    "seen": 1797381376.0425043,
+    "ast_hash": "7fdf04465f678a16a0c520e18140514e",
+    "semantic_hash": "7fdf04465f678a16a0c520e18140514e"
+  },
+  "readme.md": {
+    "mtime": 1796941050.8402946,
+    "seen": 1797381376.0425053,
+    "ast_hash": "92f4b8c74b13552f8a04173cb905d356",
+    "semantic_hash": "92f4b8c74b13552f8a04173cb905d356"
+  }
+}

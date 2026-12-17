@@ -5,12 +5,14 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.alves.capsula.dto.chamado.SolicitacaoTecnicoResponseDTO;
 import com.alves.capsula.entity.SolicitacaoTecnico;
 import com.alves.capsula.entity.Usuario;
 import com.alves.capsula.entity.enums.PerfilEnum;
 import com.alves.capsula.entity.enums.StatusSolicitacaoEnum;
-import com.alves.capsula.model.dto.SolicitacaoTecnicoResponseDTO;
 import com.alves.capsula.repository.SolicitacaoTecnicoRepository;
+
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class SolicitacaoTecnicoService {
@@ -32,12 +34,9 @@ public class SolicitacaoTecnicoService {
         }
     }
     
-    private void validarSolicitacaoPendente(Usuario usuarioLogado){
+    private boolean validarSolicitacaoPendente(Usuario usuarioLogado){
         boolean existeSolicitacao = solicitacaoTecnicoRepository.existsByUsuario_IdAndStatus(usuarioLogado.getId(), StatusSolicitacaoEnum.PENDENTE);
-
-        if(existeSolicitacao){
-            throw new IllegalArgumentException("Voce ja possui uma solicitacao");
-        }
+        return  existeSolicitacao;
     }
     
     private void validarPerfilAdministrador(Usuario usuarioLogado){
@@ -46,25 +45,6 @@ public class SolicitacaoTecnicoService {
         }
     }
     
-    //solicitarAcessoTecnico, listarSolicitacoesPendentes, listarTodasSolicitacoes, aprovarSolicitacao, rejeitarSolicitacao, buscarSolicitacaoPorId 
-    public SolicitacaoTecnico solicitarAcessoTecnico(Usuario usuarioLogado){
-    validarUsuario(usuarioLogado);
-    verificarPerfilUsuario(usuarioLogado);
-    validarSolicitacaoPendente(usuarioLogado);
-
-    SolicitacaoTecnico solicitacao = new SolicitacaoTecnico();
-    solicitacao.setUsuario(usuarioLogado);
-    solicitacao.setStatus(StatusSolicitacaoEnum.PENDENTE);
-    solicitacao.setDataSolicitacao(LocalDateTime.now());
-
-    return solicitacaoTecnicoRepository.save(solicitacao);
-}
-    public List<SolicitacaoTecnico> listarSolicitacoesPendentes(Usuario usuarioLogado){
-        validarUsuario(usuarioLogado);
-        validarPerfilAdministrador(usuarioLogado);
-        return solicitacaoTecnicoRepository.findByStatusOrderByDataSolicitacaoAsc(StatusSolicitacaoEnum.PENDENTE);
-    }
-
     public SolicitacaoTecnicoResponseDTO converterParaDTO(SolicitacaoTecnico solicitacao){
         SolicitacaoTecnicoResponseDTO dto =new SolicitacaoTecnicoResponseDTO();
 
@@ -80,9 +60,56 @@ public class SolicitacaoTecnicoService {
         return dto;
     }
 
+    //solicitarAcessoTecnico, listarSolicitacoesPendentes, listarTodasSolicitacoes, aprovarSolicitacao, rejeitarSolicitacao, buscarSolicitacaoPorId 
+    @Transactional
+    public SolicitacaoTecnico solicitarAcessoTecnico(Usuario usuarioLogado){
+    validarUsuario(usuarioLogado);
+    verificarPerfilUsuario(usuarioLogado);
+    boolean solicitacaoPendente = validarSolicitacaoPendente(usuarioLogado);
+    if(solicitacaoPendente){
+            throw new IllegalArgumentException("Voce ja possui uma solicitacao");
+    }
+
+    SolicitacaoTecnico solicitacao = new SolicitacaoTecnico();
+    solicitacao.setUsuario(usuarioLogado);
+    solicitacao.setStatus(StatusSolicitacaoEnum.PENDENTE);
+    solicitacao.setDataSolicitacao(LocalDateTime.now());
+
+    return solicitacaoTecnicoRepository.save(solicitacao);
+}
+    
+    @Transactional(readOnly = true)
+    public List<SolicitacaoTecnicoResponseDTO> listarSolicitacoesPendentes(Usuario usuarioLogado){
+        validarUsuario(usuarioLogado);
+        validarPerfilAdministrador(usuarioLogado);
+        return solicitacaoTecnicoRepository.findByStatusOrderByDataSolicitacaoAsc(StatusSolicitacaoEnum.PENDENTE).stream().map(this::converterParaDTO).toList();
+    }
+
+    @Transactional(readOnly = true)
     public List<SolicitacaoTecnicoResponseDTO> listarTodasSolicitacoes(Usuario usuarioLogado){
         validarUsuario(usuarioLogado);
         validarPerfilAdministrador(usuarioLogado);
         return solicitacaoTecnicoRepository.findAll().stream().map(this::converterParaDTO).toList();
+    }
+
+    @Transactional
+    public SolicitacaoTecnicoResponseDTO aprovarSolicitacao(Long solicitacaoId, Usuario usuarioLogado){
+        validarUsuario(usuarioLogado);
+        validarPerfilAdministrador(usuarioLogado);
+
+        SolicitacaoTecnico solicitacao = solicitacaoTecnicoRepository.findById(solicitacaoId).orElseThrow(() -> new IllegalArgumentException("Solicitacao não encontrada"));
+
+        if(solicitacao.getStatus() != StatusSolicitacaoEnum.PENDENTE){
+            throw new IllegalArgumentException("Essa solicitação não esta pendente");
+        }
+
+        Usuario usuarioSolicitante = solicitacao.getUsuario();
+        usuarioSolicitante.setPerfil(PerfilEnum.TECNICO);
+
+        solicitacao.setStatus(StatusSolicitacaoEnum.APROVADO);
+        solicitacao.setAdministradorResponsavel(usuarioLogado);
+        solicitacao.setDataDecisao(LocalDateTime.now());
+
+        return converterParaDTO(solicitacao);
     }
 }

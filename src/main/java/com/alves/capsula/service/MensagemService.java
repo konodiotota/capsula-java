@@ -5,13 +5,13 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.alves.capsula.dto.mensagem.MensagemRequestDTO;
 import com.alves.capsula.entity.Chamado;
 import com.alves.capsula.entity.Chat;
 import com.alves.capsula.entity.Mensagem;
 import com.alves.capsula.entity.Usuario;
 import com.alves.capsula.entity.enums.PerfilEnum;
 import com.alves.capsula.entity.enums.StatusChamadoEnum;
-import com.alves.capsula.model.dto.MensagemRequestDTO;
 import com.alves.capsula.repository.ChamadoRepository;
 import com.alves.capsula.repository.ChatRepository;
 import com.alves.capsula.repository.MensagemRepository;
