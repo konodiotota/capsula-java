@@ -9,8 +9,16 @@ import lombok.Setter;
 @Setter 
 public class MensagemResponseDTO {
     private Long id;
+
+    private Long chatId;
+
+    private Long remetenteId;
     private String remetenteNome;
+
+    private Long destinatarioId;
     private String destinatarioNome;
+
     private String conteudo;
+    
     private LocalDateTime criadoEm;
 }

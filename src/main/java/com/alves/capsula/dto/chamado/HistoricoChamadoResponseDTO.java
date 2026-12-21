@@ -13,10 +13,15 @@ import lombok.Setter;
 @Getter
 public class HistoricoChamadoResponseDTO {
     private Long id;
+
     private Long chamadoId;
+
     private String usuarioNome;
+
     private StatusChamadoEnum statusAnterior;
     private StatusChamadoEnum statusNovo;
+
     private String observacoes;
+    
     private LocalDateTime criadoEm;
 }

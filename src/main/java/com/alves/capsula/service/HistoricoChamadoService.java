@@ -43,13 +43,13 @@ public class HistoricoChamadoService {
             .orElseThrow(() ->
                 new IllegalArgumentException("Chamado não encontrado"));
         Long usuarioId = usuarioLogado.getId();
-        boolean ehAdministrador =
-            usuarioLogado.getPerfil() == PerfilEnum.ADMINISTRADOR;
-        boolean ehSolicitante =
-            usuarioId.equals(chamado.getSolicitante().getId());
-        boolean ehTecnico =
-            chamado.getTecnico() != null
-            && usuarioId.equals(chamado.getTecnico().getId());
+        
+        boolean ehAdministrador =usuarioLogado.getPerfil() == PerfilEnum.ADMINISTRADOR;
+
+        boolean ehSolicitante = usuarioId.equals(chamado.getSolicitante().getId());
+
+        boolean ehTecnico = chamado.getTecnico() != null && usuarioId.equals(chamado.getTecnico().getId());
+
         if (!ehAdministrador && !ehSolicitante && !ehTecnico) {
             throw new SecurityException("Usuario sem permissao para consultar historico");
         }

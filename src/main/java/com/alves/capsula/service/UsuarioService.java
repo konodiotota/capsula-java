@@ -6,6 +6,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.alves.capsula.dto.usuario.UsuarioCadastroRequestDTO;
+import com.alves.capsula.dto.usuario.UsuarioResponseDTO;
 import com.alves.capsula.entity.Usuario;
 import com.alves.capsula.entity.enums.PerfilEnum;
 import com.alves.capsula.repository.UsuarioRepository;
@@ -21,15 +22,30 @@ public class UsuarioService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public Optional<Usuario> buscarUsuarioPorId(Long id){
-        return usuarioRepository.findById(id);
+    private UsuarioResponseDTO converterParaDTO(Usuario usuario) {
+
+        UsuarioResponseDTO dto = new UsuarioResponseDTO();
+
+        dto.setId(usuario.getId());
+        dto.setNome(usuario.getNome());
+        dto.setEmail(usuario.getEmail());
+        dto.setPerfil(usuario.getPerfil());
+
+        return dto;
+    }
+
+    public Optional<UsuarioResponseDTO> buscarUsuarioPorId(Long id, Usuario usuarioLogado){
+        if(usuarioLogado.getPerfil() != PerfilEnum.ADMINISTRADOR){
+            throw new IllegalAccessError("Usuario sem permissao");
+        }
+        return usuarioRepository.findById(id).map(this::converterParaDTO);
     }
 
     public boolean emailJaCadastrado(String email){
         return usuarioRepository.findByEmail(email).isPresent();
     }
     
-    public Usuario cadastrarUsuario(UsuarioCadastroRequestDTO dados){
+    public UsuarioResponseDTO cadastrarUsuario(UsuarioCadastroRequestDTO dados){
         if (emailJaCadastrado(dados.getEmail())){
             throw new IllegalArgumentException("Esse email ja esta cadastrado!");
         }
@@ -62,6 +78,6 @@ public class UsuarioService {
         usuario.setEmail(dados.getEmail());
         usuario.setHashSenha(passwordEncoder.encode(dados.getSenha()));
         usuario.setPerfil(PerfilEnum.CLIENTE);
-        return usuarioRepository.save(usuario);
+        return converterParaDTO(usuario);
     }
 }

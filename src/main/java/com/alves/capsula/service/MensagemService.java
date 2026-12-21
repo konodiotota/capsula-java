@@ -5,7 +5,9 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.alves.capsula.dto.chat.ChatResponseDTO;
 import com.alves.capsula.dto.mensagem.MensagemRequestDTO;
+import com.alves.capsula.dto.mensagem.MensagemResponseDTO;
 import com.alves.capsula.entity.Chamado;
 import com.alves.capsula.entity.Chat;
 import com.alves.capsula.entity.Mensagem;
@@ -96,7 +98,29 @@ public class MensagemService {
         }
     }
 
-    public Mensagem enviarMensagem(Long chamadoId, Usuario usuarioLogado, MensagemRequestDTO dados){
+    private MensagemResponseDTO converterParaDTO(Mensagem mensagem) {
+
+        MensagemResponseDTO dto = new MensagemResponseDTO();
+
+        dto.setId(mensagem.getId());
+        dto.setChatId(mensagem.getChat().getId());
+        dto.setRemetenteId(mensagem.getRemetente().getId());
+
+        dto.setRemetenteNome(mensagem.getRemetente().getNome());
+
+        dto.setDestinatarioId(mensagem.getDestinatario().getId());
+
+        dto.setDestinatarioNome(mensagem.getDestinatario().getNome());
+
+        dto.setConteudo(mensagem.getConteudo());
+
+        dto.setCriadoEm(mensagem.getCriadoEm());
+
+        return dto;
+    }
+
+
+    public MensagemResponseDTO enviarMensagem(Long chamadoId, Usuario usuarioLogado, MensagemRequestDTO dados){
 
         validarUsuario(usuarioLogado);
 
@@ -119,15 +143,15 @@ public class MensagemService {
         }else{
             mensagem.setDestinatario(chat.getTecnicoResponsavel());
         }
-        return mensagemRepository.save(mensagem);
+        return converterParaDTO(mensagem);
     }
 
-    public List<Mensagem> buscarMensagem(Long chamadoId, Usuario usuarioLogado){
+    public List<MensagemResponseDTO> buscarMensagem(Long chamadoId, Usuario usuarioLogado){
         validarUsuario(usuarioLogado);
 
         Chat chat = chatRepository.findByChamado_Id(chamadoId).orElseThrow(() -> new IllegalArgumentException("Chat não encontrado"));
         validarAcessoChat(chat.getId(), usuarioLogado);
 
-        return mensagemRepository.findByChat_IdOrderByCriadoEmAsc(chat.getId());
+        return mensagemRepository.findByChat_IdOrderByCriadoEmAsc(chat.getId()).stream().map(this::converterParaDTO).toList();
     }
 }

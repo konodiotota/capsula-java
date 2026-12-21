@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
+import com.alves.capsula.dto.chat.ChatResponseDTO;
 import com.alves.capsula.entity.Chamado;
 import com.alves.capsula.entity.Chat;
 import com.alves.capsula.entity.Usuario;
@@ -29,8 +30,38 @@ public class ChatService {
         this.chamadoRepository = chamadoRepository;
         this.usuarioRepository = usuarioRepository;
     }
+
+    private ChatResponseDTO converterParaDTO(Chat chat) {
+
+        ChatResponseDTO dto = new ChatResponseDTO();
+
+        dto.setId(chat.getId());
+        dto.setChamadoId(chat.getChamado().getId());
+        dto.setStatusChamado(chat.getChamado().getStatusChamado());
+
+        dto.setSolicitanteId(
+            chat.getChamado().getSolicitante().getId()
+        );
+
+        dto.setNomeSolicitante(
+            chat.getChamado().getSolicitante().getNome()
+        );
+
+        dto.setTecnicoResponsavelId(
+            chat.getTecnicoResponsavel().getId()
+        );
+
+        dto.setNomeTecnicoResponsavel(
+            chat.getTecnicoResponsavel().getNome()
+        );
+
+        dto.setDataCriacao(chat.getCriadoEm());
+
+        return dto;
+    }
+
     @Transactional
-    public Chat criarChat(Long chamadoId, Usuario usuarioLogado) {
+    public ChatResponseDTO criarChat(Long chamadoId, Usuario usuarioLogado) {
         Usuario usuarioAutenticado = obterUsuarioAutenticado(usuarioLogado);
         Chamado chamado = obterChamado(chamadoId);
 
@@ -40,41 +71,32 @@ public class ChatService {
             throw new IllegalStateException("O chamado ainda não possui técnico responsável");
         }
 
-        return chatRepository.findByChamado_Id(chamado.getId())
-                .orElseGet(() -> salvarChat(chamado));
+        Chat chat = chatRepository.findByChamado_Id(chamado.getId()).orElseGet(() -> salvarChat(chamado));
+
+        return converterParaDTO(chat);
     }
 
-    @Deprecated(forRemoval = false)
-    @Transactional
-    public Chat criarChat(Chamado chamado, Usuario tecnicoResponsavel, Usuario usuarioLogado) {
-        if (chamado == null || chamado.getId() == null) {
-            throw new IllegalArgumentException("Chamado inválido");
-        }
-
-        return criarChat(chamado.getId(), usuarioLogado);
-    }
-
-    public Chat buscarChatPorId(Long chatId, Usuario usuarioLogado) {
+    public ChatResponseDTO buscarChatPorId(Long chatId, Usuario usuarioLogado) {
         Usuario usuarioAutenticado = obterUsuarioAutenticado(usuarioLogado);
         Chat chat = chatRepository.findById(validarId(chatId, "Chat"))
                 .orElseThrow(() -> new IllegalArgumentException("Chat não encontrado"));
 
         validarAcessoAoChatPersistido(chat, usuarioAutenticado);
-        return chat;
+        return converterParaDTO(chat);
     }
 
-    public Chat buscarChatPorChamado(Long chamadoId, Usuario usuarioLogado) {
+    public ChatResponseDTO buscarChatPorChamado(Long chamadoId, Usuario usuarioLogado) {
         Usuario usuarioAutenticado = obterUsuarioAutenticado(usuarioLogado);
         Chat chat = chatRepository.findByChamado_Id(validarId(chamadoId, "Chamado"))
                 .orElseThrow(() -> new IllegalArgumentException("Chat não encontrado para o chamado"));
 
         validarAcessoAoChatPersistido(chat, usuarioAutenticado);
-        return chat;
+        return converterParaDTO(chat);
     }
 
-    public List<Chat> listarMeusChats(Usuario usuarioLogado) {
+    public List<ChatResponseDTO> listarMeusChats(Usuario usuarioLogado) {
         Usuario usuarioAutenticado = obterUsuarioAutenticado(usuarioLogado);
-        return chatRepository.findChatsDoUsuario(usuarioAutenticado.getId());
+        return chatRepository.findChatsDoUsuario(usuarioAutenticado.getId()).stream().map(this::converterParaDTO).toList();
     }
 
     public void validarAcessoChat(Long chatId, Usuario usuarioLogado) {
@@ -110,8 +132,7 @@ public class ChatService {
     }
 
     private Chamado obterChamado(Long chamadoId) {
-        return chamadoRepository.findById(validarId(chamadoId, "Chamado"))
-                .orElseThrow(() -> new IllegalArgumentException("Chamado não encontrado"));
+        return chamadoRepository.findById(validarId(chamadoId, "Chamado")).orElseThrow(() -> new IllegalArgumentException("Chamado não encontrado"));
     }
 
     private Usuario obterUsuarioAutenticado(Usuario usuarioLogado) {

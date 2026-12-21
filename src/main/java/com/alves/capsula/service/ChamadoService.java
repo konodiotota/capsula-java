@@ -54,7 +54,7 @@ public class ChamadoService {
 }
 
     //Necessario entender sobre SLA (Service Level Agreement), tempo maximo para atendimento
-    public Chamado criarChamado(ChamadoRequestDTO dados, Usuario usuarioLogado){
+    public ChamadoResponseDTO criarChamado(ChamadoRequestDTO dados, Usuario usuarioLogado){
         if(usuarioLogado == null || usuarioLogado.getId() == null){
             throw new AccessDeniedException("Usuario não logado");
         }
@@ -65,7 +65,9 @@ public class ChamadoService {
         chamado.setPrioridade(PrioridadeEnum.BAIXA);
         chamado.setSolicitante(usuarioLogado);
         chamado.setStatusChamado(StatusChamadoEnum.PENDENTE);
-        return chamadoRepository.save(chamado);
+        Chamado chamadoSalvo = chamadoRepository.save(chamado);
+
+        return converterParaDTO(chamadoSalvo);
     }
     //Interessante criar um chat entre cliente e tecnico para resolver o chamado, podendo ser presencial ou remoto
 
