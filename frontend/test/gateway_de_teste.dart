@@ -1,5 +1,5 @@
-import 'package:capsula_frontend/domain/capsula_gateway.dart';
-import 'package:capsula_frontend/domain/models.dart';
+import 'package:capsulaweb/domain/capsula_gateway.dart';
+import 'package:capsulaweb/domain/models.dart';
 
 /// Gateway em memória, só para testes de interface. Os dados abaixo existem
 /// apenas nos testes e nunca são incluídos no aplicativo.

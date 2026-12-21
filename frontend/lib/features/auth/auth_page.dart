@@ -9,6 +9,7 @@ import '../../shared/widgets/fundo_animado.dart';
 import '../../shared/widgets/marca.dart';
 import '../../shared/widgets/painel.dart';
 import '../../theme/capsula_theme.dart';
+import 'modo_demo.dart';
 
 class AuthPage extends StatefulWidget {
   const AuthPage({super.key});
@@ -410,6 +411,8 @@ class _Formulario extends StatelessWidget {
                     : 'Não tenho conta. Criar conta',
               ),
             ),
+            const SizedBox(height: 2),
+            const BotaoModoDemo(),
           ],
         ),
       ),

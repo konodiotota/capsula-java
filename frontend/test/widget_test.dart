@@ -1,8 +1,8 @@
-import 'package:capsula_frontend/domain/capsula_gateway.dart';
-import 'package:capsula_frontend/domain/models.dart';
-import 'package:capsula_frontend/domain/regras.dart';
-import 'package:capsula_frontend/main.dart';
-import 'package:capsula_frontend/theme/capsula_theme.dart';
+import 'package:capsulaweb/domain/capsula_gateway.dart';
+import 'package:capsulaweb/domain/models.dart';
+import 'package:capsulaweb/domain/regras.dart';
+import 'package:capsulaweb/main.dart';
+import 'package:capsulaweb/theme/capsula_theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

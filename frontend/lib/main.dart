@@ -4,6 +4,7 @@ import 'app/sessao.dart';
 import 'domain/capsula_gateway.dart';
 import 'features/auth/auth_page.dart';
 import 'features/shell/app_shell.dart';
+import 'shared/widgets/selo_demo.dart';
 import 'theme/capsula_theme.dart';
 import 'theme/tema_scope.dart';
 
@@ -56,8 +57,29 @@ class _CapsulaAppState extends State<CapsulaApp> {
         debugShowCheckedModeBanner: false,
         theme: construirTema(),
         // O escopo fica acima do Navigator para que rotas empilhadas o enxerguem.
-        builder: (context, child) =>
-            SessaoScope(sessao: _sessao, child: child!),
+        builder: (context, child) => ListenableBuilder(
+          listenable: _sessao,
+          builder: (context, _) {
+            final escopado = SessaoScope(sessao: _sessao, child: child!);
+            if (!_sessao.demonstracao || !_sessao.autenticado) return escopado;
+            // Selo do modo demonstração: acima da barra de navegação no
+            // celular, rente à borda no desktop.
+            final estreito = MediaQuery.sizeOf(context).width < 840;
+            return Stack(
+              children: [
+                escopado,
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: estreito ? 96 : 16,
+                  child: Center(
+                    child: SeloDemo(aoSair: () => _sessao.sair()),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
         home: ListenableBuilder(
           listenable: _sessao,
           builder: (context, _) =>

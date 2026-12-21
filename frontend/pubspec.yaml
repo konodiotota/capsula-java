@@ -1,4 +1,4 @@
-name: capsula_frontend
+name: capsulaweb
 description: Interface multiplataforma para a central de chamados Capsula.
 publish_to: none
 version: 0.1.0+1

@@ -1,11 +1,11 @@
 {
-    "name": "capsula_frontend",
-    "short_name": "capsula_frontend",
+    "name": "Capsula Web",
+    "short_name": "Capsula Web",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0C0C0E",
     "theme_color": "#0C0C0E",
-    "description": "A new Flutter project.",
+    "description": "Sistema de chamados capsula",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
