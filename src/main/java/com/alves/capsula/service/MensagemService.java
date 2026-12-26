@@ -1,5 +1,4 @@
 package com.alves.capsula.service;
-
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -13,20 +12,21 @@ import com.alves.capsula.entity.Mensagem;
 import com.alves.capsula.entity.Usuario;
 import com.alves.capsula.entity.enums.PerfilEnum;
 import com.alves.capsula.entity.enums.StatusChamadoEnum;
+import com.alves.capsula.exception.RecursoNaoEncontradoException;
+import com.alves.capsula.exception.RegraNegocioException;
 import com.alves.capsula.repository.ChamadoRepository;
 import com.alves.capsula.repository.ChatRepository;
 import com.alves.capsula.repository.MensagemRepository;
+import org.springframework.security.access.AccessDeniedException;
 
 @Service 
 public class MensagemService {
     //enviar mensagem, buscar mensagens, validar participantes, validar chat ativo
     private final MensagemRepository mensagemRepository;
-    private final ChamadoRepository chamadoRepository;
     private final ChatRepository chatRepository;
 
     public MensagemService(MensagemRepository mensagemRepository, ChamadoRepository chamadoRepository, ChatRepository chatRepository){
         this.mensagemRepository = mensagemRepository;
-        this.chamadoRepository = chamadoRepository;
         this.chatRepository = chatRepository;
     }
 
@@ -35,22 +35,34 @@ public class MensagemService {
         Chat chat = chatRepository.findById(validarId(chatId, "Chat")).orElseThrow(() -> new IllegalArgumentException("Chat não encontrado"));
         validarAcessoAoChatPersistido(chat, usuarioAutenticado);
     }
-    private void validarAcessoAoChatPersistido(Chat chat, Usuario usuarioAutenticado) {
-        if (chat.getChamado() == null){
+    
+    private void validarAcessoAoChatPersistido(
+        Chat chat,
+        Usuario usuarioLogado) {
+
+        if (chat.getChamado() == null) {
             throw new IllegalStateException("Chat sem chamado válido");
         }
-        if(chat.getChamado().getSolicitante() == null || chat.getTecnicoResponsavel() == null ){
+
+        if (chat.getChamado().getSolicitante() == null ||
+            chat.getTecnicoResponsavel() == null) {
             throw new IllegalStateException("Chat sem participantes válidos");
         }
-        Long usuarioId = usuarioAutenticado.getId();
+
+        Long usuarioId = usuarioLogado.getId();
+
         Long solicitanteId = chat.getChamado().getSolicitante().getId();
         Long tecnicoId = chat.getTecnicoResponsavel().getId();
+
         boolean ehSolicitante = usuarioId.equals(solicitanteId);
         boolean ehTecnico = usuarioId.equals(tecnicoId);
-        boolean ehAdministrador = usuarioAutenticado.getPerfil() == PerfilEnum.ADMINISTRADOR;
-        
-        if(!ehSolicitante && !ehTecnico && !ehAdministrador){
-            throw new SecurityException("Usuario sem permissao para acessar o chat");
+        boolean ehAdministrador =
+            usuarioLogado.getPerfil() == PerfilEnum.ADMINISTRADOR;
+
+        if (!ehSolicitante && !ehTecnico && !ehAdministrador) {
+            throw new AccessDeniedException(
+                "Usuário sem permissão para acessar o chat."
+            );
         }
     }
 
@@ -60,34 +72,44 @@ public class MensagemService {
         }
         return id;
     }
+    
     private Usuario validarUsuario(Usuario usuarioLogado){
         if(usuarioLogado == null || usuarioLogado.getId() == null || usuarioLogado.getId() <= 0){
             throw new IllegalAccessError("Usuario não logado");
         }
         return usuarioLogado;
     }
-    private void validarParticipantes(Chat chat, Usuario usuarioLogado){
+    
+    private void validarParticipantes(Chat chat, Usuario usuarioLogado) {
         Long usuarioId = usuarioLogado.getId();
-        Long solicitanteId= chat.getChamado().getSolicitante().getId();
-        Long tecnicoId = chat.getTecnicoResponsavel().getId();
-        boolean ehSolicitante = usuarioId.equals(solicitanteId);
-        boolean ehTecnico = usuarioId.equals(tecnicoId);
 
-        if(!ehSolicitante && !ehTecnico){
-            throw new IllegalArgumentException("Usuario não autorizado a participar da conversa");
-        }
-        if(usuarioLogado.getPerfil() == PerfilEnum.ADMINISTRADOR){
-            return;
+        Long solicitanteId = chat.getChamado().getSolicitante().getId();
+        Long tecnicoId = chat.getTecnicoResponsavel().getId();
+
+        boolean ehSolicitante = usuarioId.equals(solicitanteId);
+        boolean ehTecnicoResponsavel = usuarioId.equals(tecnicoId);
+
+        boolean ehAdministrador =
+            usuarioLogado.getPerfil() == PerfilEnum.ADMINISTRADOR;
+
+        boolean podeEnviarMensagem = ehTecnicoResponsavel || (ehSolicitante && !ehAdministrador);
+
+        if (!podeEnviarMensagem) {
+            throw new AccessDeniedException(
+                "Usuário não autorizado a enviar mensagens nesta conversa."
+            );
         }
     }
+    
     private void validarChatAtivo(Chamado chamado){
 
         StatusChamadoEnum status = chamado.getStatusChamado();
 
         if(status == StatusChamadoEnum.FINALIZADO || status == StatusChamadoEnum.CANCELADO || status == StatusChamadoEnum.PENDENTE){
-            throw new IllegalArgumentException("Não é possivel mandar mensagem neste chamado");
+            throw new RegraNegocioException("Não é possivel mandar mensagem neste chamado");
         }
     }
+    
     private void validarConteudoMensagem(String conteudo){
         if(conteudo == null || conteudo.isBlank()){
             throw new IllegalArgumentException("Mensagem não pode ser em branco");
@@ -118,18 +140,18 @@ public class MensagemService {
         return dto;
     }
 
-
-    public MensagemResponseDTO enviarMensagem(Long chamadoId, Usuario usuarioLogado, MensagemRequestDTO dados){
+    public MensagemResponseDTO enviarMensagem(Long chamadoId, Usuario usuarioLogado, MensagemRequestDTO dados) {
 
         validarUsuario(usuarioLogado);
 
-        Chat chat =  chatRepository.findByChamado_Id(validarId(chamadoId, "Chamado")).orElseThrow(() -> new IllegalArgumentException("chat nao encontrado"));
-        
-        Chamado chamado = chamadoRepository.findById(chamadoId).orElseThrow(() -> new IllegalArgumentException("Chamado não encontrado"));
-        
+        Chat chat = chatRepository.findByChamado_Id(validarId(chamadoId, "Chamado")).orElseThrow(() ->new RecursoNaoEncontradoException("Chat não encontrado."));
+
+        Chamado chamado = chat.getChamado();
+
         validarParticipantes(chat, usuarioLogado);
         validarChatAtivo(chamado);
         validarConteudoMensagem(dados.getConteudo());
+
         Mensagem mensagem = new Mensagem();
 
         mensagem.setChat(chat);
@@ -137,19 +159,22 @@ public class MensagemService {
         mensagem.setConteudo(dados.getConteudo().trim());
         mensagem.setCriadoEm(LocalDateTime.now());
 
-        if(usuarioLogado.getId().equals(chat.getTecnicoResponsavel().getId())){
+        if (usuarioLogado.getId().equals(chat.getTecnicoResponsavel().getId())) {
             mensagem.setDestinatario(chat.getChamado().getSolicitante());
-        }else{
+            } else {
             mensagem.setDestinatario(chat.getTecnicoResponsavel());
         }
-        return converterParaDTO(mensagem);
+
+        Mensagem mensagemSalva = mensagemRepository.save(mensagem);
+
+        return converterParaDTO(mensagemSalva);
     }
 
-    public List<MensagemResponseDTO> buscarMensagem(Long chamadoId, Usuario usuarioLogado){
-        validarUsuario(usuarioLogado);
+    public List<MensagemResponseDTO> buscarMensagem(Long chamadoId, Usuario usuarioLogado) {
+        Usuario usuarioAutenticado = validarUsuario(usuarioLogado);
 
-        Chat chat = chatRepository.findByChamado_Id(chamadoId).orElseThrow(() -> new IllegalArgumentException("Chat não encontrado"));
-        validarAcessoChat(chat.getId(), usuarioLogado);
+        Chat chat = chatRepository.findByChamado_Id(validarId(chamadoId, "Chamado")).orElseThrow(() ->new RecursoNaoEncontradoException("Chat não encontrado."));
+        validarAcessoAoChatPersistido(chat, usuarioAutenticado);
 
         return mensagemRepository.findByChat_IdOrderByCriadoEmAsc(chat.getId()).stream().map(this::converterParaDTO).toList();
     }

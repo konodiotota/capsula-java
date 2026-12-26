@@ -13,8 +13,19 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtAut
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.web.SecurityFilterChain;
 
+import com.alves.capsula.exception.AuthenticationExeptionHendler;
+import com.alves.capsula.exception.SecurityExceptionHendler;
+
 @Configuration
 public class SecurityConfig {
+
+    private final SecurityExceptionHendler securityExeptionHendler;
+    private final AuthenticationExeptionHendler authenticationExeptionHendler;
+
+    public SecurityConfig(SecurityExceptionHendler securityExeptionHendler, AuthenticationExeptionHendler authenticationExeptionHendler){
+        this.securityExeptionHendler = securityExeptionHendler;
+        this.authenticationExeptionHendler = authenticationExeptionHendler;
+    }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -61,6 +72,9 @@ public class SecurityConfig {
                 .requestMatchers("/api/admin/**").hasRole("ADMINISTRADOR")
                 .anyRequest().authenticated()
             )
+
+            .exceptionHandling(exception -> exception.accessDeniedHandler(securityExeptionHendler))
+            .exceptionHandling(exception -> exception.authenticationEntryPoint(authenticationExeptionHendler))
 
             .oauth2ResourceServer(oauth2 ->
                 oauth2.jwt(jwt ->

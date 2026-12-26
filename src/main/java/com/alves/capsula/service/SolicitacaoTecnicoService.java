@@ -10,6 +10,8 @@ import com.alves.capsula.entity.SolicitacaoTecnico;
 import com.alves.capsula.entity.Usuario;
 import com.alves.capsula.entity.enums.PerfilEnum;
 import com.alves.capsula.entity.enums.StatusSolicitacaoEnum;
+import com.alves.capsula.exception.RecursoNaoEncontradoException;
+import com.alves.capsula.exception.RegraNegocioException;
 import com.alves.capsula.repository.SolicitacaoTecnicoRepository;
 
 import org.springframework.transaction.annotation.Transactional;
@@ -21,6 +23,7 @@ public class SolicitacaoTecnicoService {
     public SolicitacaoTecnicoService(SolicitacaoTecnicoRepository solicitacaoTecnicoRepository){
         this.solicitacaoTecnicoRepository = solicitacaoTecnicoRepository;
     }
+    
     private Usuario validarUsuario(Usuario usuarioLogado){
         if(usuarioLogado == null || usuarioLogado.getId() == null || usuarioLogado.getId() <= 0){
             throw new IllegalAccessError("Usuario não logado");
@@ -30,7 +33,7 @@ public class SolicitacaoTecnicoService {
     
     private void verificarPerfilUsuario(Usuario usuariologado){
         if(usuariologado.getPerfil() == PerfilEnum.ADMINISTRADOR || usuariologado.getPerfil() == PerfilEnum.TECNICO){
-            throw new IllegalArgumentException("Voce ja possui permissao para atuar no sistema");
+            throw new RegraNegocioException("Voce ja possui permissao para atuar no sistema");
         }
     }
     
@@ -67,7 +70,7 @@ public class SolicitacaoTecnicoService {
     verificarPerfilUsuario(usuarioLogado);
     boolean solicitacaoPendente = validarSolicitacaoPendente(usuarioLogado);
     if(solicitacaoPendente){
-            throw new IllegalArgumentException("Voce ja possui uma solicitacao");
+            throw new RegraNegocioException("Voce ja possui uma solicitacao");
     }
 
     SolicitacaoTecnico solicitacao = new SolicitacaoTecnico();
@@ -97,10 +100,10 @@ public class SolicitacaoTecnicoService {
         validarUsuario(usuarioLogado);
         validarPerfilAdministrador(usuarioLogado);
 
-        SolicitacaoTecnico solicitacao = solicitacaoTecnicoRepository.findById(solicitacaoId).orElseThrow(() -> new IllegalArgumentException("Solicitacao não encontrada"));
+        SolicitacaoTecnico solicitacao = solicitacaoTecnicoRepository.findById(solicitacaoId).orElseThrow(() -> new RecursoNaoEncontradoException("Solicitacao não encontrada"));
 
         if(solicitacao.getStatus() != StatusSolicitacaoEnum.PENDENTE){
-            throw new IllegalArgumentException("Essa solicitação não esta pendente");
+            throw new RegraNegocioException("Essa solicitação não esta pendente");
         }
 
         Usuario usuarioSolicitante = solicitacao.getUsuario();
