@@ -78,6 +78,7 @@ public class UsuarioService {
         usuario.setEmail(dados.getEmail());
         usuario.setHashSenha(passwordEncoder.encode(dados.getSenha()));
         usuario.setPerfil(PerfilEnum.CLIENTE);
-        return converterParaDTO(usuario);
+        Usuario usuarioSalvo = usuarioRepository.save(usuario);
+        return converterParaDTO(usuarioSalvo);
     }
 }

@@ -5,7 +5,6 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.alves.capsula.dto.chat.ChatResponseDTO;
 import com.alves.capsula.dto.mensagem.MensagemRequestDTO;
 import com.alves.capsula.dto.mensagem.MensagemResponseDTO;
 import com.alves.capsula.entity.Chamado;
