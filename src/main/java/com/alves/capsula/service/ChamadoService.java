@@ -13,6 +13,9 @@ import com.alves.capsula.entity.Usuario;
 import com.alves.capsula.entity.enums.PerfilEnum;
 import com.alves.capsula.entity.enums.PrioridadeEnum;
 import com.alves.capsula.entity.enums.StatusChamadoEnum;
+import com.alves.capsula.exception.AcessoNegadoException;
+import com.alves.capsula.exception.RecursoNaoEncontradoException;
+import com.alves.capsula.exception.RegraNegocioException;
 import com.alves.capsula.repository.ChamadoRepository;
 
 import org.springframework.transaction.annotation.Transactional;
@@ -22,10 +25,12 @@ public class ChamadoService {
     //item 2. Perfis e permissões documentação
     private final ChamadoRepository chamadoRepository;
     private final HistoricoChamadoService historicoChamadoService;
+    private final ChatService chatService;
 
-    public ChamadoService(ChamadoRepository chamadoRepository, HistoricoChamadoService historicoChamadoService){
+    public ChamadoService(ChamadoRepository chamadoRepository, HistoricoChamadoService historicoChamadoService, ChatService chatService){
         this.chamadoRepository = chamadoRepository; 
         this.historicoChamadoService = historicoChamadoService;
+        this.chatService = chatService;
     }
 
     private ChamadoResponseDTO converterParaDTO(Chamado chamado) {
@@ -99,6 +104,9 @@ public class ChamadoService {
         chamado.setTecnico(usuarioLogado);
         chamado.setIniciadoEm(LocalDateTime.now());
         chamado.setStatusChamado(StatusChamadoEnum.ACEITO);
+
+        chatService.criarChat(chamadoId, usuarioLogado);
+
         historicoChamadoService.registrarHistorico(usuarioLogado, chamado, statusAnterior, StatusChamadoEnum.ACEITO, "Chamado aceito");
 
         chamadoRepository.save(chamado);
@@ -132,7 +140,7 @@ public class ChamadoService {
     }
 
     @Transactional
-    public ChamadoResponseDTO setStatusAtendimento(Long chamadoId, Usuario usuarioLogado){
+    public ChamadoResponseDTO iniciarAtendimento(Long chamadoId, Usuario usuarioLogado){
         if(usuarioLogado == null || usuarioLogado.getId() == null){
             throw new AccessDeniedException("Usuario não logado");
         }
@@ -205,6 +213,27 @@ public class ChamadoService {
         chamadoRepository.save(chamado);
         historicoChamadoService.registrarHistorico(usuarioLogado, chamado, statusAnterior, StatusChamadoEnum.CANCELADO, "Chamado cancelado pelo solicitante");
         
+        return converterParaDTO(chamado);
+    }
+
+    @Transactional
+    public ChamadoResponseDTO mudarPrioridadeChamado(Long chamadoId, Usuario usuarioLogado, PrioridadeEnum novaPrioridade){
+        if(usuarioLogado == null || usuarioLogado.getId() == null){
+            throw new AccessDeniedException("Usuario não logado");
+        }
+        if(usuarioLogado.getPerfil() != PerfilEnum.ADMINISTRADOR){
+            throw new AcessoNegadoException("Usuario sem acesso a este recurso");
+        }
+        Chamado chamado = chamadoRepository.findById(chamadoId).orElseThrow(() -> new RecursoNaoEncontradoException("Chamado não encontrado"));
+        PrioridadeEnum prioridadeAnterior = chamado.getPrioridade();
+
+        if(prioridadeAnterior == novaPrioridade){
+            throw new RegraNegocioException("O chamado já possui essa prioridade");
+        }
+        chamado.setPrioridade(novaPrioridade);
+
+        chamadoRepository.save(chamado);
+
         return converterParaDTO(chamado);
     }
 }

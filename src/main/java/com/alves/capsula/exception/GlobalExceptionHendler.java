@@ -59,4 +59,11 @@ public class GlobalExceptionHendler {
 
     return ResponseEntity.status(HttpStatus.CONFLICT).body(erro);
 }
+
+    @ExceptionHandler(AcessoNegadoException.class)
+    public ResponseEntity<ErrorResponseDTO> tratarAcessoNegado(AcessoNegadoException ex){
+        ErrorResponseDTO erro = new ErrorResponseDTO(HttpStatus.FORBIDDEN.value(),"Não autorizado", ex.getMessage());
+
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(erro);
+    }
 }

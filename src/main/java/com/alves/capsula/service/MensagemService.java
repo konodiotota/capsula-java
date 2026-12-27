@@ -3,6 +3,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.alves.capsula.dto.mensagem.MensagemRequestDTO;
 import com.alves.capsula.dto.mensagem.MensagemResponseDTO;
@@ -14,7 +15,6 @@ import com.alves.capsula.entity.enums.PerfilEnum;
 import com.alves.capsula.entity.enums.StatusChamadoEnum;
 import com.alves.capsula.exception.RecursoNaoEncontradoException;
 import com.alves.capsula.exception.RegraNegocioException;
-import com.alves.capsula.repository.ChamadoRepository;
 import com.alves.capsula.repository.ChatRepository;
 import com.alves.capsula.repository.MensagemRepository;
 import org.springframework.security.access.AccessDeniedException;
@@ -25,20 +25,30 @@ public class MensagemService {
     private final MensagemRepository mensagemRepository;
     private final ChatRepository chatRepository;
 
-    public MensagemService(MensagemRepository mensagemRepository, ChamadoRepository chamadoRepository, ChatRepository chatRepository){
+    public MensagemService(MensagemRepository mensagemRepository, ChatRepository chatRepository){
         this.mensagemRepository = mensagemRepository;
         this.chatRepository = chatRepository;
     }
 
+    @Transactional(readOnly = true)
     public void validarAcessoChat(Long chatId, Usuario usuarioLogado) {
         Usuario usuarioAutenticado = validarUsuario(usuarioLogado);
-        Chat chat = chatRepository.findById(validarId(chatId, "Chat")).orElseThrow(() -> new IllegalArgumentException("Chat não encontrado"));
+        Chat chat = chatRepository.findById(validarId(chatId, "Chat")).orElseThrow(() -> new RecursoNaoEncontradoException("Chat não encontrado"));
         validarAcessoAoChatPersistido(chat, usuarioAutenticado);
     }
     
-    private void validarAcessoAoChatPersistido(
-        Chat chat,
-        Usuario usuarioLogado) {
+    private void validarEstruturaChat(Chat chat) {
+        if (chat.getChamado() == null) {
+            throw new IllegalStateException("Chat sem chamado válido.");
+        }
+
+        if (chat.getChamado().getSolicitante() == null ||
+            chat.getTecnicoResponsavel() == null) {
+            throw new IllegalStateException("Chat sem participantes válidos.");
+        }
+    }
+
+    private void validarAcessoAoChatPersistido(Chat chat, Usuario usuarioLogado) {
 
         if (chat.getChamado() == null) {
             throw new IllegalStateException("Chat sem chamado válido");
@@ -48,6 +58,8 @@ public class MensagemService {
             chat.getTecnicoResponsavel() == null) {
             throw new IllegalStateException("Chat sem participantes válidos");
         }
+
+        
 
         Long usuarioId = usuarioLogado.getId();
 
@@ -75,12 +87,14 @@ public class MensagemService {
     
     private Usuario validarUsuario(Usuario usuarioLogado){
         if(usuarioLogado == null || usuarioLogado.getId() == null || usuarioLogado.getId() <= 0){
-            throw new IllegalAccessError("Usuario não logado");
+            throw new AccessDeniedException("Usuario não logado");
         }
         return usuarioLogado;
     }
     
     private void validarParticipantes(Chat chat, Usuario usuarioLogado) {
+        validarEstruturaChat(chat);
+
         Long usuarioId = usuarioLogado.getId();
 
         Long solicitanteId = chat.getChamado().getSolicitante().getId();
@@ -95,9 +109,7 @@ public class MensagemService {
         boolean podeEnviarMensagem = ehTecnicoResponsavel || (ehSolicitante && !ehAdministrador);
 
         if (!podeEnviarMensagem) {
-            throw new AccessDeniedException(
-                "Usuário não autorizado a enviar mensagens nesta conversa."
-            );
+            throw new AccessDeniedException("Usuário não autorizado a enviar mensagens nesta conversa.");
         }
     }
     
@@ -140,9 +152,14 @@ public class MensagemService {
         return dto;
     }
 
+    @Transactional
     public MensagemResponseDTO enviarMensagem(Long chamadoId, Usuario usuarioLogado, MensagemRequestDTO dados) {
 
         validarUsuario(usuarioLogado);
+
+        if(dados == null){
+            throw new IllegalArgumentException("Os dados da mensagem não foram informados");
+        }
 
         Chat chat = chatRepository.findByChamado_Id(validarId(chamadoId, "Chamado")).orElseThrow(() ->new RecursoNaoEncontradoException("Chat não encontrado."));
 
@@ -169,7 +186,8 @@ public class MensagemService {
 
         return converterParaDTO(mensagemSalva);
     }
-
+    
+    @Transactional(readOnly = true)
     public List<MensagemResponseDTO> buscarMensagem(Long chamadoId, Usuario usuarioLogado) {
         Usuario usuarioAutenticado = validarUsuario(usuarioLogado);
 

@@ -1,6 +1,6 @@
 package com.alves.capsula.dto.chamado;
 
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,7 +13,7 @@ public class ChamadoRequestDTO {
     @Size(max = 250, message = "Descrição deve ter no maximo 250 caracteres")
     private String descricao;
 
-    @NotNull(message = "Necessario ter o endereco do chamado")
+    @NotBlank(message = "Necessario ter o endereco do chamado")
     @Size(max=250, message = "Maximo de caracteres 250")
     private String endereco;
 }
