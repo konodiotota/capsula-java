@@ -1,6 +1,8 @@
 package com.alves.capsula.repository;
 
 import java.util.List;
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.alves.capsula.entity.Chamado;
@@ -16,4 +18,8 @@ public interface ChamadoRepository
         );
         
         List<Chamado> findByStatusChamado(StatusChamadoEnum status);
+
+        List<Chamado> findBySolicitante_IdOrderByCriadoEmDesc(Long solicitanteId);
+    
+        Optional<Chamado> findBySolicitante_IdAndId(Long solicitanteId, Long chamadoId);
     }

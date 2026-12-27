@@ -33,6 +33,13 @@ public class ChamadoService {
         this.chatService = chatService;
     }
 
+    private Usuario validarUsuario(Usuario usuarioLogado){
+        if(usuarioLogado == null || usuarioLogado.getId() == null || usuarioLogado.getId() <= 0){
+            throw new AccessDeniedException("Usuario não logado");
+        }
+        return usuarioLogado;
+    }
+
     private ChamadoResponseDTO converterParaDTO(Chamado chamado) {
 
     ChamadoResponseDTO dto = new ChamadoResponseDTO();
@@ -234,6 +241,23 @@ public class ChamadoService {
 
         chamadoRepository.save(chamado);
 
+        return converterParaDTO(chamado);
+    }
+
+    @Transactional(readOnly = true)
+    public List<ChamadoResponseDTO> meusChamados(Usuario usuarioLogado){
+        validarUsuario(usuarioLogado);
+        List<Chamado> chamados= chamadoRepository.findBySolicitante_IdOrderByCriadoEmDesc(usuarioLogado.getId());
+
+        return chamados.stream().map(this::converterParaDTO).toList();
+        
+    }
+
+    @Transactional(readOnly = true)
+    public ChamadoResponseDTO meuChamado(Usuario usuarioLogado, Long chamadoId){
+        validarUsuario(usuarioLogado);
+        Chamado chamado = chamadoRepository.findBySolicitante_IdAndId(usuarioLogado.getId(), chamadoId).orElseThrow(() -> new RecursoNaoEncontradoException("Chamado não encontrado"));
+        
         return converterParaDTO(chamado);
     }
 }

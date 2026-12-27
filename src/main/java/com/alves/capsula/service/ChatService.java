@@ -10,11 +10,13 @@ import com.alves.capsula.dto.chat.ChatResponseDTO;
 import com.alves.capsula.entity.Chamado;
 import com.alves.capsula.entity.Chat;
 import com.alves.capsula.entity.Usuario;
+import com.alves.capsula.entity.enums.PerfilEnum;
+import com.alves.capsula.exception.RecursoNaoEncontradoException;
 import com.alves.capsula.repository.ChamadoRepository;
 import com.alves.capsula.repository.ChatRepository;
 import com.alves.capsula.repository.UsuarioRepository;
 
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class ChatService {
@@ -94,9 +96,19 @@ public class ChatService {
         return converterParaDTO(chat);
     }
 
+    @Transactional(readOnly = true)
     public List<ChatResponseDTO> listarMeusChats(Usuario usuarioLogado) {
         Usuario usuarioAutenticado = obterUsuarioAutenticado(usuarioLogado);
-        return chatRepository.findChatsDoUsuario(usuarioAutenticado.getId()).stream().map(this::converterParaDTO).toList();
+
+        List<Chat> chats;
+
+        if(usuarioAutenticado.getPerfil() == PerfilEnum.ADMINISTRADOR){
+            chats = chatRepository.findAllByOrderByCriadoEmDesc();
+        }else{
+            chats = chatRepository.findChatsDoUsuario(usuarioAutenticado.getId()); 
+        }
+
+        return chats.stream().map(this::converterParaDTO).toList();
     }
 
     public void validarAcessoChat(Long chatId, Usuario usuarioLogado) {
@@ -123,6 +135,7 @@ public class ChatService {
         }
     }
 
+    @Transactional
     private Chat salvarChat(Chamado chamado) {
         Chat chat = new Chat();
         chat.setChamado(chamado);
@@ -132,7 +145,7 @@ public class ChatService {
     }
 
     private Chamado obterChamado(Long chamadoId) {
-        return chamadoRepository.findById(validarId(chamadoId, "Chamado")).orElseThrow(() -> new IllegalArgumentException("Chamado não encontrado"));
+        return chamadoRepository.findById(validarId(chamadoId, "Chamado")).orElseThrow(() -> new RecursoNaoEncontradoException("Chamado não encontrado"));
     }
 
     private Usuario obterUsuarioAutenticado(Usuario usuarioLogado) {
@@ -153,8 +166,9 @@ public class ChatService {
         boolean ehTecnicoResponsavel = chamado.getTecnico() != null
                 && chamado.getTecnico().getId() != null
                 && chamado.getTecnico().getId().equals(usuarioAutenticado.getId());
+        boolean ehAdministrador = usuarioAutenticado.getPerfil() == PerfilEnum.ADMINISTRADOR;
 
-        if (!ehSolicitante && !ehTecnicoResponsavel) {
+        if (!ehSolicitante && !ehTecnicoResponsavel && !ehAdministrador) {
             throw new AccessDeniedException("Usuário não participa deste chamado");
         }
     }

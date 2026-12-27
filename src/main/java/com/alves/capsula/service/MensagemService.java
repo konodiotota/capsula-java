@@ -29,13 +29,6 @@ public class MensagemService {
         this.mensagemRepository = mensagemRepository;
         this.chatRepository = chatRepository;
     }
-
-    @Transactional(readOnly = true)
-    public void validarAcessoChat(Long chatId, Usuario usuarioLogado) {
-        Usuario usuarioAutenticado = validarUsuario(usuarioLogado);
-        Chat chat = chatRepository.findById(validarId(chatId, "Chat")).orElseThrow(() -> new RecursoNaoEncontradoException("Chat não encontrado"));
-        validarAcessoAoChatPersistido(chat, usuarioAutenticado);
-    }
     
     private void validarEstruturaChat(Chat chat) {
         if (chat.getChamado() == null) {
@@ -49,17 +42,7 @@ public class MensagemService {
     }
 
     private void validarAcessoAoChatPersistido(Chat chat, Usuario usuarioLogado) {
-
-        if (chat.getChamado() == null) {
-            throw new IllegalStateException("Chat sem chamado válido");
-        }
-
-        if (chat.getChamado().getSolicitante() == null ||
-            chat.getTecnicoResponsavel() == null) {
-            throw new IllegalStateException("Chat sem participantes válidos");
-        }
-
-        
+        validarEstruturaChat(chat);
 
         Long usuarioId = usuarioLogado.getId();
 

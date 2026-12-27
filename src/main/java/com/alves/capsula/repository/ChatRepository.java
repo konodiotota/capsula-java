@@ -20,4 +20,6 @@ public interface ChatRepository extends JpaRepository<Chat, Long> {
             order by chat.criadoEm desc
             """)
     List<Chat> findChatsDoUsuario(@Param("usuarioId") Long usuarioId);
+
+    List<Chat> findAllByOrderByCriadoEmDesc();
 }

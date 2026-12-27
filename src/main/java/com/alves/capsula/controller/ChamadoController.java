@@ -111,4 +111,20 @@ public class ChamadoController {
 
         return ResponseEntity.ok(resposta);
     }
+
+    @GetMapping("/meus")
+    public ResponseEntity <List<ChamadoResponseDTO>> meusChamados(@AuthenticationPrincipal Jwt jwt){
+        Usuario usuario = obterUsuarioAutenticado(jwt);
+        List<ChamadoResponseDTO> resposta = chamadoService.meusChamados(usuario);
+
+        return ResponseEntity.ok(resposta);
+    }
+
+    @GetMapping("/meus/{id}")
+    public ResponseEntity <ChamadoResponseDTO> consultarChamado(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt){
+        Usuario usuario = obterUsuarioAutenticado(jwt);
+        ChamadoResponseDTO resposta = chamadoService.meuChamado(usuario, id);
+
+        return ResponseEntity.ok(resposta);
+    }
 }
