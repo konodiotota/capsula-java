@@ -16,12 +16,14 @@ public class HistoricoChamadoResponseDTO {
 
     private Long chamadoId;
 
-    private String usuarioNome;
+    private Long usuarioId;
+    private String nomeUsuario;
 
     private StatusChamadoEnum statusAnterior;
     private StatusChamadoEnum statusNovo;
 
     private String observacoes;
-    
+
     private LocalDateTime criadoEm;
+    private LocalDateTime concluidoEm;
 }

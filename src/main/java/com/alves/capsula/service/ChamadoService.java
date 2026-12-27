@@ -103,9 +103,9 @@ public class ChamadoService {
         usuarioLogado.getPerfil() != PerfilEnum.ADMINISTRADOR) {
             throw new SecurityException("Usuario sem permissões");
         }
-        Chamado chamado = chamadoRepository.findById(chamadoId).orElseThrow(() -> new RuntimeException("Esse chamado não esta disponivel"));
+        Chamado chamado = chamadoRepository.findById(chamadoId).orElseThrow(() -> new RecursoNaoEncontradoException("Esse chamado não esta disponivel"));
         if(chamado.getStatusChamado() != StatusChamadoEnum.PENDENTE){
-            throw new IllegalStateException("Este chamado não esta mais disponivel");
+            throw new RegraNegocioException("Este chamado não esta mais disponivel");
         }
         StatusChamadoEnum statusAnterior = chamado.getStatusChamado();
         chamado.setTecnico(usuarioLogado);
@@ -130,14 +130,14 @@ public class ChamadoService {
             throw new SecurityException("Usuario sem permissões");
         }
 
-        Chamado chamado = chamadoRepository.findById(chamadoId).orElseThrow(() -> new RuntimeException("Esse chamado não esta disponivel"));
+        Chamado chamado = chamadoRepository.findById(chamadoId).orElseThrow(() -> new RecursoNaoEncontradoException("Esse chamado não esta disponivel"));
 
         if(chamado.getTecnico() == null || !chamado.getTecnico().getId().equals(usuarioLogado.getId())){
             throw new SecurityException("Você não é o tecnico responsavel pelo chamado");
         }
 
         if(chamado.getStatusChamado() != StatusChamadoEnum.ACEITO){
-            throw new IllegalStateException("O chamado não esta no status aceito");
+            throw new RegraNegocioException("O chamado não esta no status aceito");
         }
         StatusChamadoEnum statusAnterior = chamado.getStatusChamado();
         chamado.setStatusChamado(StatusChamadoEnum.ACAMINHO);
@@ -156,14 +156,14 @@ public class ChamadoService {
             throw new SecurityException("Usuario sem permissões");
         }
 
-        Chamado chamado = chamadoRepository.findById(chamadoId).orElseThrow(() -> new RuntimeException("Esse chamado não esta disponivel"));
+        Chamado chamado = chamadoRepository.findById(chamadoId).orElseThrow(() -> new RecursoNaoEncontradoException("Esse chamado não esta disponivel"));
 
         if(chamado.getTecnico() == null || !chamado.getTecnico().getId().equals(usuarioLogado.getId())){
             throw new SecurityException("Você não é o tecnico responsavel pelo chamado");
         }
 
         if(chamado.getStatusChamado() != StatusChamadoEnum.ACAMINHO){
-            throw new IllegalStateException("O chamado não esta no status acaminho");
+            throw new RegraNegocioException("O chamado não esta no status acaminho");
         }
         StatusChamadoEnum statusAnterior = chamado.getStatusChamado();
         chamado.setStatusChamado(StatusChamadoEnum.ATENDIMENTO);
@@ -179,17 +179,17 @@ public class ChamadoService {
         }
         if(usuarioLogado.getPerfil() != PerfilEnum.ADMINISTRADOR &&
         usuarioLogado.getPerfil() != PerfilEnum.TECNICO) {
-            throw new SecurityException("Usuario sem permissões");
+            throw new AcessoNegadoException("Usuario sem permissões");
         }
 
-        Chamado chamado = chamadoRepository.findById(chamadoId).orElseThrow(() -> new RuntimeException("Esse chamado não esta disponivel"));
+        Chamado chamado = chamadoRepository.findById(chamadoId).orElseThrow(() -> new RecursoNaoEncontradoException("Esse chamado não esta disponivel"));
 
         if(chamado.getTecnico() == null || !chamado.getTecnico().getId().equals(usuarioLogado.getId())){
-            throw new SecurityException("Você não é o tecnico responsavel pelo chamado");
+            throw new AcessoNegadoException("Você não é o tecnico responsavel pelo chamado");
         }
 
         if(chamado.getStatusChamado() != StatusChamadoEnum.ATENDIMENTO){
-            throw new IllegalStateException("O chamado não esta no status atendimento");
+            throw new RegraNegocioException("O chamado não esta no status atendimento");
         }
         StatusChamadoEnum statusAnterior = chamado.getStatusChamado();
         chamado.setConcluidoEm(LocalDateTime.now());
@@ -203,7 +203,7 @@ public class ChamadoService {
 
     @Transactional
     public ChamadoResponseDTO cancelarChamado(Long chamadoId, Usuario usuarioLogado){
-        Chamado chamado = chamadoRepository.findById(chamadoId).orElseThrow(() -> new RuntimeException("Esse chamado não esta disponivel"));
+        Chamado chamado = chamadoRepository.findById(chamadoId).orElseThrow(() -> new RegraNegocioException("Esse chamado não esta disponivel"));
         if(usuarioLogado == null || usuarioLogado.getId() == null){
             throw new AccessDeniedException("Usuario não logado");
         }

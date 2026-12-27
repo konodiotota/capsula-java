@@ -46,10 +46,10 @@ public class MensagensController {
     }
 
     @GetMapping("/chamado/{chamadoId}")
-    public ResponseEntity<List<MensagemResponseDTO>> buscarMensagem(@PathVariable Long chamdLongId, @AuthenticationPrincipal Jwt jwt){
+    public ResponseEntity<List<MensagemResponseDTO>> buscarMensagem(@PathVariable Long chamadoId, @AuthenticationPrincipal Jwt jwt){
         Usuario usuario = obterUsuarioAutenticado(jwt);
 
-        List<MensagemResponseDTO> resposta = mensagemService.buscarMensagem(chamdLongId, usuario);
+        List<MensagemResponseDTO> resposta = mensagemService.buscarMensagem(chamadoId, usuario);
         
         return ResponseEntity.ok(resposta);
     }

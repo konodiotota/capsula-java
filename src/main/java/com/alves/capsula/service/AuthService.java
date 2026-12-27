@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import com.alves.capsula.dto.Auth.AuthRequestDTO;
 import com.alves.capsula.dto.Auth.AuthResponseDTO;
 import com.alves.capsula.entity.Usuario;
+import com.alves.capsula.exception.RecursoNaoEncontradoException;
 import com.alves.capsula.repository.UsuarioRepository;
 import com.alves.capsula.dto.usuario.UsuarioResponseDTO;
 
@@ -41,7 +42,7 @@ public class AuthService {
         Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(dados.getEmail(), dados.getSenha()));
 
         UserDetails userDetails = (UserDetails)authentication.getPrincipal();
-        Usuario usuario = usuarioRepository.findByEmail(userDetails.getUsername()).orElseThrow(() -> new IllegalStateException("Usuario nao encontrado"));
+        Usuario usuario = usuarioRepository.findByEmail(userDetails.getUsername()).orElseThrow(() -> new RecursoNaoEncontradoException("Usuario nao encontrado"));
 
         String token = jwtService.gerarToken(userDetails);
         AuthResponseDTO response = new AuthResponseDTO();

@@ -65,7 +65,7 @@ public class SolicitacaoTecnicoService {
 
     //solicitarAcessoTecnico, listarSolicitacoesPendentes, listarTodasSolicitacoes, aprovarSolicitacao, rejeitarSolicitacao, buscarSolicitacaoPorId 
     @Transactional
-    public SolicitacaoTecnico solicitarAcessoTecnico(Usuario usuarioLogado){
+    public SolicitacaoTecnicoResponseDTO solicitarAcessoTecnico(Usuario usuarioLogado){
     validarUsuario(usuarioLogado);
     verificarPerfilUsuario(usuarioLogado);
     boolean solicitacaoPendente = validarSolicitacaoPendente(usuarioLogado);
@@ -78,7 +78,8 @@ public class SolicitacaoTecnicoService {
     solicitacao.setStatus(StatusSolicitacaoEnum.PENDENTE);
     solicitacao.setDataSolicitacao(LocalDateTime.now());
 
-    return solicitacaoTecnicoRepository.save(solicitacao);
+    SolicitacaoTecnico solicitacaoSalva = solicitacaoTecnicoRepository.save(solicitacao);
+    return converterParaDTO(solicitacaoSalva);
 }
     
     @Transactional(readOnly = true)

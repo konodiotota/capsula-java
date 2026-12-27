@@ -22,7 +22,7 @@ public class GlobalExceptionHendler {
     }
 
     @ExceptionHandler(AccessDeniedException.class)
-    public ResponseEntity<ErrorResponseDTO> tratarAcessoNegado(IllegalAccessError ex){
+    public ResponseEntity<ErrorResponseDTO> tratarAcessoNegado(AccessDeniedException ex){
         ErrorResponseDTO erro = new ErrorResponseDTO(
             HttpStatus.FORBIDDEN.value(),"Acesso Negado", ex.getMessage()
         );
