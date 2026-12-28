@@ -51,15 +51,10 @@ class _PainelAdminPageState extends State<PainelAdminPage> {
     }
   }
 
-  bool _carregouInicial = false;
-
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (!_carregouInicial) {
-      _carregouInicial = true;
-      _carregar();
-    }
+  void initState() {
+    super.initState();
+    _carregar();
   }
 
   @override
