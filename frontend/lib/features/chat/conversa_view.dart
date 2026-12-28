@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/sessao.dart';
@@ -48,7 +49,7 @@ class _ConversaViewState extends State<ConversaView> {
   Future<void> _carregar({bool silencioso = false}) async {
     if (!silencioso) setState(() => _erro = null);
     try {
-      final m = await SessaoScope.of(context).gateway.mensagens(widget.chat.id);
+      final m = await SessaoScope.of(context).gateway.mensagens(widget.chat.chamadoId);
       if (mounted) setState(() => _mensagens = m);
     } catch (e) {
       if (mounted && !silencioso) setState(() => _erro = e);
@@ -62,7 +63,7 @@ class _ConversaViewState extends State<ConversaView> {
     try {
       final nova = await SessaoScope.of(context)
           .gateway
-          .enviarMensagem(widget.chat.id, conteudo);
+          .enviarMensagem(widget.chat.chamadoId, conteudo);
       if (!mounted) return;
       _texto.clear();
       setState(() => _mensagens = [...?_mensagens, nova]);
@@ -148,21 +149,39 @@ class _ConversaViewState extends State<ConversaView> {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Expanded(
-                  child: TextField(
-                    controller: _texto,
-                    minLines: 1,
-                    maxLines: 5,
-                    maxLength: Limites.mensagem,
-                    textCapitalization: TextCapitalization.sentences,
-                    style: Estilos.corpo(tamanho: 16),
-                    buildCounter: (_,
-                            {required currentLength,
-                            required isFocused,
-                            required maxLength}) =>
-                        null,
-                    decoration: InputDecoration(
-                      hintText: 'Escreva uma mensagem',
-                      fillColor: Cores.fundo,
+                  child: Focus(
+                    onKeyEvent: (node, event) {
+                      if (event is KeyDownEvent &&
+                          event.logicalKey == LogicalKeyboardKey.enter &&
+                          !HardwareKeyboard.instance.isShiftPressed) {
+                        if (!_enviando &&
+                            _texto.text.trim().isNotEmpty) {
+                          _enviar();
+                        }
+
+                        return KeyEventResult.handled;
+                      }
+
+                      return KeyEventResult.ignored;
+                    },
+                    child: TextField(
+                      controller: _texto,
+                      minLines: 1,
+                      maxLines: 5,
+                      maxLength: Limites.mensagem,
+                      textCapitalization: TextCapitalization.sentences,
+                      style: Estilos.corpo(tamanho: 16),
+                      buildCounter: (
+                        _,
+                        {required currentLength,
+                        required isFocused,
+                        required maxLength}
+                      ) =>
+                          null,
+                      decoration: InputDecoration(
+                        hintText: 'Escreva uma mensagem',
+                        fillColor: Cores.fundo,
+                      ),
                     ),
                   ),
                 ),

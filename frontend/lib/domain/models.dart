@@ -58,6 +58,20 @@ enum Prioridade {
       values.firstWhere((e) => e.apiName == value);
 }
 
+/// `StatusSolicitacaoEnum`.
+enum StatusSolicitacao {
+  pendente('PENDENTE', 'Pendente'),
+  aprovado('APROVADO', 'Aprovado'),
+  rejeitado('REJEITADO', 'Rejeitado');
+
+  const StatusSolicitacao(this.apiName, this.label);
+  final String apiName;
+  final String label;
+
+  static StatusSolicitacao fromApi(String value) =>
+      values.firstWhere((e) => e.apiName == value);
+}
+
 class Usuario {
   const Usuario({
     required this.id,
@@ -159,6 +173,27 @@ class Mensagem {
   final DateTime criadoEm;
 }
 
+/// `SolicitacaoTecnicoResponseDTO`.
+class SolicitacaoTecnico {
+  const SolicitacaoTecnico({
+    required this.id,
+    required this.usuarioId,
+    required this.nomeUsuario,
+    required this.status,
+    required this.dataSolicitacao,
+    this.administradorResponsavelId,
+    this.nomeAdministradorResponsavel,
+  });
+
+  final int id;
+  final int usuarioId;
+  final String nomeUsuario;
+  final StatusSolicitacao status;
+  final DateTime dataSolicitacao;
+  final int? administradorResponsavelId;
+  final String? nomeAdministradorResponsavel;
+}
+
 /// `ChamadoRequestDTO`.
 class NovoChamado {
   const NovoChamado({required this.descricao, required this.endereco});
@@ -182,4 +217,19 @@ class Credenciais {
   const Credenciais({required this.email, required this.senha});
   final String email;
   final String senha;
+}
+
+/// Resultado da autenticação: usuário autenticado e o token JWT do backend.
+class ResultadoAutenticacao {
+  const ResultadoAutenticacao({
+    required this.usuario,
+    required this.accessToken,
+    required this.tokenType,
+    required this.expiresIn,
+  });
+
+  final Usuario usuario;
+  final String accessToken;
+  final String tokenType;
+  final int expiresIn;
 }

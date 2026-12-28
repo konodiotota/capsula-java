@@ -4,8 +4,12 @@ import 'package:capsulaweb/domain/models.dart';
 /// Gateway em memória, só para testes de interface. Os dados abaixo existem
 /// apenas nos testes e nunca são incluídos no aplicativo.
 class GatewayDeTeste implements CapsulaGateway {
-  GatewayDeTeste({required this.usuario}) {
-    _chamados = [
+  GatewayDeTeste({
+    required this.usuario,
+    List<Chamado>? chamados,
+    this.erroTodosChamados,
+  }) {
+    _chamados = chamados ?? [
       Chamado(
         id: 1,
         descricao: 'Texto de teste 1',
@@ -22,6 +26,8 @@ class GatewayDeTeste implements CapsulaGateway {
   late List<Chamado> _chamados;
   final chamadas = <String>[];
   Object? erroNoLogin;
+  Object? erroTodosChamados;
+  String? ultimoTokenNaRequisicao;
 
   Chamado _trocar(int id, StatusChamado status, {Usuario? tecnico}) {
     final i = _chamados.indexWhere((c) => c.id == id);
@@ -41,10 +47,15 @@ class GatewayDeTeste implements CapsulaGateway {
   }
 
   @override
-  Future<Usuario> entrar(Credenciais credenciais) async {
+  Future<ResultadoAutenticacao> entrar(Credenciais credenciais) async {
     chamadas.add('entrar');
     if (erroNoLogin != null) throw erroNoLogin!;
-    return usuario;
+    return ResultadoAutenticacao(
+      usuario: usuario,
+      accessToken: 'test-token',
+      tokenType: 'Bearer',
+      expiresIn: 900,
+    );
   }
 
   @override
@@ -111,4 +122,79 @@ class GatewayDeTeste implements CapsulaGateway {
   @override
   Future<Mensagem> enviarMensagem(int chatId, String conteudo) async =>
       throw const FalhaApi('sem chat');
+
+  @override
+  void atualizarToken(String token) {
+    ultimoTokenNaRequisicao = token;
+  }
+
+  @override
+  Future<List<Chamado>> todosChamados() async {
+    chamadas.add('todosChamados');
+    ultimoTokenNaRequisicao = accessTokenEmUso;
+    if (erroTodosChamados != null) throw erroTodosChamados!;
+    return List.of(_chamados);
+  }
+
+  /// Token exposto para testes verificarem o JWT enviado na requisição.
+  String get accessTokenEmUso => ultimoTokenNaRequisicao ?? 'test-token';
+
+  @override
+  Future<Chamado> mudarPrioridade(int chamadoId, Prioridade prioridade) async {
+    chamadas.add('mudarPrioridade');
+    final i = _chamados.indexWhere((c) => c.id == chamadoId);
+    if (i == -1) throw const FalhaApi('Chamado não encontrado');
+    final c = _chamados[i];
+    final novo = Chamado(
+      id: c.id,
+      descricao: c.descricao,
+      endereco: c.endereco,
+      status: c.status,
+      prioridade: prioridade,
+      solicitante: c.solicitante,
+      tecnico: c.tecnico,
+      criadoEm: c.criadoEm,
+      concluidoEm: c.concluidoEm,
+    );
+    _chamados[i] = novo;
+    return novo;
+  }
+
+  @override
+  Future<SolicitacaoTecnico> solicitarAcessoTecnico() async {
+    chamadas.add('solicitarAcessoTecnico');
+    return SolicitacaoTecnico(
+      id: 1,
+      usuarioId: usuario.id,
+      nomeUsuario: usuario.nome,
+      status: StatusSolicitacao.pendente,
+      dataSolicitacao: DateTime.now(),
+    );
+  }
+
+  @override
+  Future<List<SolicitacaoTecnico>> listarSolicitacoesPendentes() async {
+    chamadas.add('listarSolicitacoesPendentes');
+    return [];
+  }
+
+  @override
+  Future<List<SolicitacaoTecnico>> listarTodasSolicitacoes() async {
+    chamadas.add('listarTodasSolicitacoes');
+    return [];
+  }
+
+  @override
+  Future<SolicitacaoTecnico> aprovarSolicitacao(int solicitacaoId) async {
+    chamadas.add('aprovarSolicitacao');
+    return SolicitacaoTecnico(
+      id: solicitacaoId,
+      usuarioId: usuario.id,
+      nomeUsuario: usuario.nome,
+      status: StatusSolicitacao.aprovado,
+      dataSolicitacao: DateTime.now(),
+      administradorResponsavelId: usuario.id,
+      nomeAdministradorResponsavel: usuario.nome,
+    );
+  }
 }

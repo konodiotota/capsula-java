@@ -43,6 +43,7 @@ class _ChamadoDetalheState extends State<ChamadoDetalhe> {
   Object? _ocupado; // AcaoChamado ou 'conversa'
   bool _iniciado = false;
   bool _avancou = false; // o chamado mudou de etapa com este painel aberto
+  Prioridade? _novaPrioridade; // nova prioridade escolhida pelo admin
 
   @override
   void didChangeDependencies() {
@@ -96,6 +97,31 @@ class _ChamadoDetalheState extends State<ChamadoDetalhe> {
       });
       sessao.dados.atualizar(novo);
       mostrarAviso(context, acao.concluida);
+      _carregarHistorico();
+    } catch (e) {
+      if (mounted) mostrarAviso(context, mensagemDeErro(e));
+    } finally {
+      if (mounted) setState(() => _ocupado = null);
+    }
+  }
+
+  Future<void> _mudarPrioridade() async {
+    if (_novaPrioridade == null || _novaPrioridade == _chamado.prioridade) return;
+    final sessao = SessaoScope.of(context);
+    setState(() => _ocupado = 'prioridade');
+    try {
+      final atualizado = await sessao.gateway.mudarPrioridade(
+        _chamado.id,
+        _novaPrioridade!,
+      );
+      if (!mounted) return;
+      setState(() {
+        _chamado = atualizado;
+        _novaPrioridade = null;
+        _avancou = true;
+      });
+      sessao.dados.atualizar(atualizado);
+      mostrarAviso(context, 'Prioridade alterada para ${atualizado.prioridade.label}.');
       _carregarHistorico();
     } catch (e) {
       if (mounted) mostrarAviso(context, mensagemDeErro(e));
@@ -253,6 +279,37 @@ class _ChamadoDetalheState extends State<ChamadoDetalhe> {
                   ocupado: _ocupado == AcaoChamado.cancelar,
                 ),
               ),
+            if (usuario.perfil == Perfil.administrador) ...[
+              const SizedBox(width: 12),
+              DropdownButton<Prioridade>(
+                value: _novaPrioridade ?? _chamado.prioridade,
+                items: [
+                  for (final p in Prioridade.values)
+                    DropdownMenuItem(
+                      value: p,
+                      child: Text(
+                        p.label,
+                        style: Estilos.corpo(
+                            tamanho: 14, cor: Cores.prioridade(p)),
+                      ),
+                    ),
+                ],
+                onChanged: _ocupado == null
+                    ? (p) {
+                        if (p != null) {
+                          _novaPrioridade = p;
+                          _mudarPrioridade();
+                        }
+                      }
+                    : null,
+                icon: const Icon(Icons.arrow_drop_down, size: 20),
+              ),
+              Text(
+                'Prioridade: ${_chamado.prioridade.label}',
+                style: Estilos.corpo(
+                    tamanho: 13, cor: Cores.apagado, peso: FontWeight.w600),
+              ),
+            ],
           ],
         ),
       ),

@@ -3,17 +3,23 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/capsula_gateway.dart';
 import '../../domain/models.dart';
 import '../../theme/capsula_theme.dart';
+import 'package:flutter/foundation.dart';
 
 /// Texto de erro pronto para o usuário.
-String mensagemDeErro(Object erro) => erro is FalhaApi
-    ? erro.mensagem
-    : 'Não foi possível concluir. Verifique sua conexão e tente de novo.';
+String mensagemDeErro(Object erro) {
+  if (erro is FalhaApi) {
+    return erro.mensagem;
+  }
+  debugPrint('ERRO NÃO TRATADO (tipo ${erro.runtimeType}): $erro');
+  return 'Não foi possível concluir. Verifique sua conexão e tente de novo.';
+}
 
 void mostrarAviso(BuildContext context, String texto) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(texto)));
 }
+
 
 /// Tela vazia: diz o que falta e oferece o próximo passo.
 class EstadoVazio extends StatelessWidget {

@@ -1,47 +1,39 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/capsula_gateway.dart';
-import '../domain/gateway_ficticio.dart';
 import '../domain/models.dart';
 import 'dados.dart';
 
 /// Estado de autenticação e acesso ao [CapsulaGateway] para toda a árvore.
 class Sessao extends ChangeNotifier {
-  Sessao(this.gateway) : _gatewayOriginal = gateway;
+  Sessao(this.gateway);
 
-  /// Gateway em uso. No modo demonstração ele é trocado pelo fictício.
+  /// Gateway em uso.
   CapsulaGateway gateway;
 
-  /// O gateway real do aplicativo, restaurado quando a demonstração termina.
-  final CapsulaGateway _gatewayOriginal;
   Usuario? _usuario;
+  String? _accessToken;
   Dados? _dados;
 
   Usuario? get usuario => _usuario;
   bool get autenticado => _usuario != null;
 
-  /// True enquanto a sessão roda sobre o gateway fictício.
-  bool get demonstracao => gateway is GatewayFicticio;
+  /// Token JWT de acesso, usado nas requisições autenticadas ao backend.
+  String? get accessToken => _accessToken;
 
   /// Listas do usuário autenticado. Só existe depois do login.
   Dados get dados => _dados!;
 
-  void _iniciar(Usuario usuario) {
-    _usuario = usuario;
-    _dados = Dados(gateway, usuario)..iniciar();
+  void _iniciar(ResultadoAutenticacao resultado) {
+    _usuario = resultado.usuario;
+    _accessToken = resultado.accessToken;
+    gateway.atualizarToken(resultado.accessToken);
+    _dados = Dados(gateway, resultado.usuario)..iniciar();
     notifyListeners();
   }
 
   Future<void> entrar(Credenciais credenciais) async =>
       _iniciar(await gateway.entrar(credenciais));
-
-  /// Entra no modo demonstração com a [persona] escolhida. A interface passa
-  /// a rodar sobre o [GatewayFicticio], sem tocar no servidor.
-  Future<void> entrarDemonstracao(PersonaDemo persona) async {
-    gateway = GatewayFicticio(persona);
-    _iniciar(await gateway
-        .entrar(const Credenciais(email: 'demo@capsula', senha: 'demo')));
-  }
 
   /// Cria a conta e entra em seguida. O cadastro sempre cria um cliente.
   Future<void> cadastrar(NovoUsuario novo) async {
@@ -51,11 +43,11 @@ class Sessao extends ChangeNotifier {
 
   Future<void> sair() async {
     await gateway.sair();
-    // Na demo, sair da conta também encerra o modo demonstração.
-    if (demonstracao) gateway = _gatewayOriginal;
+    gateway.atualizarToken('');
     _dados?.encerrar();
     _dados = null;
     _usuario = null;
+    _accessToken = null;
     notifyListeners();
   }
 }

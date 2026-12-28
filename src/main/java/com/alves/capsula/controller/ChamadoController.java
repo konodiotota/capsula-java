@@ -127,4 +127,13 @@ public class ChamadoController {
 
         return ResponseEntity.ok(resposta);
     }
+
+    @GetMapping("/todos")
+    public ResponseEntity<List<ChamadoResponseDTO>> listarTodosChamados(@AuthenticationPrincipal Jwt jwt) {
+        Usuario usuario = obterUsuarioAutenticado(jwt);
+
+        List<ChamadoResponseDTO> resposta = chamadoService.listarTodosChamados(usuario);
+
+        return ResponseEntity.ok(resposta);
+}
 }

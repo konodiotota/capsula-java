@@ -8,16 +8,30 @@ import '../../shared/widgets/botao_tema.dart';
 import '../../shared/widgets/feedback.dart';
 import '../../shared/widgets/marca.dart';
 import '../../theme/capsula_theme.dart';
+import '../admin/painel_admin.dart';
+import '../admin/solicitacoes_tecnico.dart';
 import '../chamados/chamados_page.dart';
+import '../chamados/todos_chamados_page.dart';
 import '../chat/chats_page.dart';
 import '../conta/conta_page.dart';
+import '../solicitacao_tecnico/solicitar_tecnico.dart';
 
 enum Destino {
   meus(
       'Meus chamados', 'Chamados', Icons.assignment_outlined, Icons.assignment),
   disponiveis('Disponíveis', 'Disponíveis', Icons.inbox_outlined, Icons.inbox),
   conversas('Conversas', 'Conversas', Icons.forum_outlined, Icons.forum),
-  conta('Minha conta', 'Conta', Icons.person_outline, Icons.person);
+  conta('Minha conta', 'Conta', Icons.person_outline, Icons.person),
+  painelAdmin(
+      'Painel admin', 'Admin', Icons.admin_panel_settings_outlined,
+      Icons.admin_panel_settings),
+  solicitacoesTecnico(
+      'Solicitações técnico', 'Solicitações', Icons.person_add_outlined,
+      Icons.person_add),
+  todosChamados(
+      'Todos os chamados', 'Todos', Icons.list_outlined, Icons.list),
+  solicitarTecnico('Torne-se técnico', 'Técnico', Icons.engineering_outlined,
+      Icons.engineering);
 
   const Destino(this.rotulo, this.rotuloCurto, this.icone, this.iconeAtivo);
   final String rotulo;
@@ -64,6 +78,10 @@ class _AppShellState extends State<AppShell> {
           ),
         Destino.conversas => ChatsPage(chatInicial: _chatInicial),
         Destino.conta => const ContaPage(),
+        Destino.painelAdmin => const PainelAdminPage(),
+        Destino.solicitacoesTecnico => const SolicitacoesTecnicoPage(),
+        Destino.todosChamados => const TodosChamadosPage(),
+        Destino.solicitarTecnico => const SolicitarTecnicoPage(),
       };
 
   @override
@@ -75,6 +93,12 @@ class _AppShellState extends State<AppShell> {
       if (usuario.perfil.atende) Destino.disponiveis,
       Destino.conversas,
       Destino.conta,
+      if (usuario.perfil == Perfil.cliente) Destino.solicitarTecnico,
+      if (usuario.perfil == Perfil.administrador) ...[
+        Destino.painelAdmin,
+        Destino.solicitacoesTecnico,
+        Destino.todosChamados,
+      ],
     ];
     final indice = destinos.indexOf(_destino).clamp(0, destinos.length - 1);
     final largo = _largo;
@@ -157,6 +181,10 @@ class _Lateral extends StatelessWidget {
                 Destino.disponiveis => dados.pendentesDisponiveis,
                 Destino.conversas => dados.chats.dados?.length,
                 Destino.conta => null,
+                Destino.painelAdmin => null,
+                Destino.solicitacoesTecnico => null,
+                Destino.todosChamados => null,
+                Destino.solicitarTecnico => null,
               },
               aoTocar: () => aoMudar(d),
             ),
@@ -188,6 +216,11 @@ class _Lateral extends StatelessWidget {
                       dados),
                   grupo('Comunicação', [Destino.conversas], dados),
                   grupo('Conta', [Destino.conta], dados),
+                  grupo('Administração', [
+                    Destino.painelAdmin,
+                    Destino.solicitacoesTecnico,
+                    Destino.todosChamados,
+                  ], dados),
                 ],
               ),
             ),

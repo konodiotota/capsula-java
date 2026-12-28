@@ -22,4 +22,6 @@ public interface ChamadoRepository
         List<Chamado> findBySolicitante_IdOrderByCriadoEmDesc(Long solicitanteId);
     
         Optional<Chamado> findBySolicitante_IdAndId(Long solicitanteId, Long chamadoId);
+    
+        List<Chamado> findAllByOrderByCriadoEmDesc();
     }

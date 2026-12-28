@@ -1,6 +1,7 @@
 import 'package:capsulaweb/domain/capsula_gateway.dart';
 import 'package:capsulaweb/domain/models.dart';
 import 'package:capsulaweb/domain/regras.dart';
+import 'package:capsulaweb/features/shell/app_shell.dart';
 import 'package:capsulaweb/main.dart';
 import 'package:capsulaweb/theme/capsula_theme.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -186,6 +187,116 @@ void main() {
       await t.tap(find.text('Aceitar chamado'));
       await t.pumpAndSettle();
       expect(find.text('Iniciar deslocamento'), findsOneWidget);
+    });
+  });
+
+  group('administrador', () {
+    const administrador = Usuario(
+      id: 1,
+      nome: 'Admin de Teste',
+      email: 'admin@exemplo.com',
+      perfil: Perfil.administrador,
+    );
+
+    Future<void> fazerLogin(WidgetTester t) async {
+      await t.enterText(
+          find.widgetWithText(TextFormField, 'E-mail'), 'a@b.com');
+      await t.enterText(find.widgetWithText(TextFormField, 'Senha'), 'x');
+      await t.tap(find.widgetWithText(FilledButton, 'Entrar'));
+      await t.pump();
+      // O login troca a home para AppShell de forma assíncrona; bombeia frames
+      // até a shell aparecer, sem exigir estabilização completa de animações.
+      for (var i = 0; i < 20; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+        if (find.byType(AppShell).evaluate().isNotEmpty) break;
+      }
+    }
+
+    testWidgets('opção Todos os chamados aparece para administrador (largo)',
+        (t) async {
+      final g = GatewayDeTeste(usuario: administrador);
+      await _abrir(t, g);
+      await fazerLogin(t);
+      expect(find.text('Todos os chamados'), findsOneWidget);
+    });
+
+    testWidgets('opção não aparece para cliente', (t) async {
+      final g = GatewayDeTeste(usuario: _cliente);
+      await _abrir(t, g);
+      await fazerLogin(t);
+      expect(find.text('Todos os chamados'), findsNothing);
+    });
+
+    testWidgets('opção não aparece para tecnico', (t) async {
+      const tecnico = Usuario(
+        id: 9,
+        nome: 'Técnico de Teste',
+        email: 'tec@exemplo.com',
+        perfil: Perfil.tecnico,
+      );
+      final g = GatewayDeTeste(usuario: tecnico);
+      await _abrir(t, g);
+      await fazerLogin(t);
+      expect(find.text('Todos os chamados'), findsNothing);
+    });
+
+    test('todosChamados retorna todos os chamados sem filtrar por solicitante',
+        () async {
+      final cliente = Usuario(
+        id: 7,
+        nome: 'Cliente',
+        email: 'c@exemplo.com',
+        perfil: Perfil.cliente,
+      );
+      final tecnico = Usuario(
+        id: 9,
+        nome: 'Tecnico',
+        email: 't@exemplo.com',
+        perfil: Perfil.tecnico,
+      );
+      final g = GatewayDeTeste(
+        usuario: administrador,
+        chamados: [
+          Chamado(
+            id: 1,
+            descricao: 'Chamado do cliente',
+            endereco: 'End 1',
+            status: StatusChamado.pendente,
+            prioridade: Prioridade.baixa,
+            solicitante: cliente,
+          ),
+          Chamado(
+            id: 2,
+            descricao: 'Chamado do tecnico',
+            endereco: 'End 2',
+            status: StatusChamado.aceito,
+            prioridade: Prioridade.alta,
+            solicitante: tecnico,
+            tecnico: tecnico,
+          ),
+        ],
+      );
+      final todos = await g.todosChamados();
+      expect(todos, hasLength(2));
+      expect(g.chamadas, contains('todosChamados'));
+    });
+
+    test('todosChamados retorna lista vazia quando nao há chamados', () async {
+      final g = GatewayDeTeste(usuario: administrador, chamados: []);
+      final todos = await g.todosChamados();
+      expect(todos, isEmpty);
+    });
+
+    test('todosChamados propaga erro do gateway', () async {
+      final g = GatewayDeTeste(
+          usuario: administrador, erroTodosChamados: const FalhaApi('falha'));
+      expect(() async => await g.todosChamados(), throwsA(isA<FalhaApi>()));
+    });
+
+    test('todosChamados registra o token JWT usado', () async {
+      final g = GatewayDeTeste(usuario: administrador);
+      await g.todosChamados();
+      expect(g.ultimoTokenNaRequisicao, 'test-token');
     });
   });
 

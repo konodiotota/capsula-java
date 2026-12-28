@@ -260,4 +260,20 @@ public class ChamadoService {
         
         return converterParaDTO(chamado);
     }
+
+    @Transactional(readOnly = true)
+    public List<ChamadoResponseDTO> listarTodosChamados(Usuario usuarioLogado) {
+        validarUsuario(usuarioLogado);
+
+        if (usuarioLogado.getPerfil() != PerfilEnum.ADMINISTRADOR) {
+            throw new AcessoNegadoException(
+                "Apenas administradores podem consultar todos os chamados."
+            );
+        }
+
+        return chamadoRepository.findAllByOrderByCriadoEmDesc()
+            .stream()
+            .map(this::converterParaDTO)
+            .toList();
+}
 }

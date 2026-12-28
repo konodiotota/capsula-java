@@ -9,13 +9,15 @@ import 'models.dart';
 /// troque [SemApiCapsulaGateway] em `main.dart`.
 abstract interface class CapsulaGateway {
   // Conta (AutenticacaoController / UsuarioController, ainda vazios).
-  Future<Usuario> entrar(Credenciais credenciais);
+  Future<ResultadoAutenticacao> entrar(Credenciais credenciais);
   Future<Usuario> cadastrar(NovoUsuario usuario);
   Future<void> sair();
+  void atualizarToken(String token);
 
   // Chamados.
   Future<List<Chamado>> meusChamados();
   Future<List<Chamado>> chamadosDisponiveis();
+  Future<List<Chamado>> todosChamados();
   Future<Chamado> criarChamado(NovoChamado chamado);
   Future<Chamado> aceitarChamado(int chamadoId);
   Future<Chamado> iniciarDeslocamento(int chamadoId);
@@ -29,6 +31,15 @@ abstract interface class CapsulaGateway {
   Future<Chat> abrirChat(int chamadoId);
   Future<List<Mensagem>> mensagens(int chatId);
   Future<Mensagem> enviarMensagem(int chatId, String conteudo);
+
+  // Prioridade de chamado (apenas ADMINISTRADOR).
+  Future<Chamado> mudarPrioridade(int chamadoId, Prioridade prioridade);
+
+  // Solicitação de acesso de técnico.
+  Future<SolicitacaoTecnico> solicitarAcessoTecnico();
+  Future<List<SolicitacaoTecnico>> listarSolicitacoesPendentes();
+  Future<List<SolicitacaoTecnico>> listarTodasSolicitacoes();
+  Future<SolicitacaoTecnico> aprovarSolicitacao(int solicitacaoId);
 }
 
 /// Falha devolvida pelo servidor, já com texto que o usuário entende.
@@ -55,7 +66,8 @@ class SemApiCapsulaGateway implements CapsulaGateway {
   Never _indisponivel() => throw const ApiAindaIndisponivel();
 
   @override
-  Future<Usuario> entrar(Credenciais credenciais) async => _indisponivel();
+  Future<ResultadoAutenticacao> entrar(Credenciais credenciais) async =>
+      _indisponivel();
   @override
   Future<Usuario> cadastrar(NovoUsuario usuario) async => _indisponivel();
   @override
@@ -64,6 +76,8 @@ class SemApiCapsulaGateway implements CapsulaGateway {
   Future<List<Chamado>> meusChamados() async => _indisponivel();
   @override
   Future<List<Chamado>> chamadosDisponiveis() async => _indisponivel();
+  @override
+  Future<List<Chamado>> todosChamados() async => _indisponivel();
   @override
   Future<Chamado> criarChamado(NovoChamado chamado) async => _indisponivel();
   @override
@@ -88,4 +102,21 @@ class SemApiCapsulaGateway implements CapsulaGateway {
   @override
   Future<Mensagem> enviarMensagem(int chatId, String conteudo) async =>
       _indisponivel();
+  @override
+  Future<Chamado> mudarPrioridade(int chamadoId, Prioridade prioridade) async =>
+      _indisponivel();
+  @override
+  Future<SolicitacaoTecnico> solicitarAcessoTecnico() async =>
+      _indisponivel();
+  @override
+  Future<List<SolicitacaoTecnico>> listarSolicitacoesPendentes() async =>
+      _indisponivel();
+  @override
+  Future<List<SolicitacaoTecnico>> listarTodasSolicitacoes() async =>
+      _indisponivel();
+  @override
+  Future<SolicitacaoTecnico> aprovarSolicitacao(int solicitacaoId) async =>
+      _indisponivel();
+  @override
+  void atualizarToken(String token) {}
 }

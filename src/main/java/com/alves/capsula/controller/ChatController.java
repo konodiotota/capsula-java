@@ -30,6 +30,7 @@ public class ChatController {
         return usuarioRepository.findByEmail(jwt.getSubject()).orElseThrow(() -> new IllegalStateException("Usuario autenticado não encontrado"));
     }
 
+
     @GetMapping("/meus")
     public ResponseEntity <List<ChatResponseDTO>> buscarMeusChats(@AuthenticationPrincipal Jwt jwt){
         Usuario usuario = obterUsuarioAutenticado(jwt);
@@ -53,4 +54,7 @@ public class ChatController {
 
         return ResponseEntity.ok(resposta);
     }
+
+    
+
 }
