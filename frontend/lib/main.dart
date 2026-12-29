@@ -9,7 +9,7 @@ import 'theme/capsula_theme.dart';
 import 'theme/tema_scope.dart';
 
 /// URL base do backend Capsula. Ajuste conforme o ambiente de deploy.
-const String _apiBaseUrl = '';
+const String _apiBaseUrl = String.fromEnvironment('API_BASE_URL',defaultValue: '',);
 
 void main() {
   // Usa a implementação HTTP real contra o backend.
