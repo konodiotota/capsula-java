@@ -1,0 +1,27 @@
+
+# Git
+.git
+.gitignore
+
+# Configurações locais e segredos
+.env
+.env.*
+*.pem
+*.key
+
+# Build anterior
+target/
+
+# Frontend: será construído em outro container
+frontend/
+
+# Configurações do editor
+.vscode/
+.claude/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

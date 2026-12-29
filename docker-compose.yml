@@ -1,0 +1,44 @@
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: capsula-backend
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    environment:
+      DB_URL: jdbc:postgresql://capsula-db:5432/capsula
+      JWT_PRIVATE_KEY_PATH: /run/secrets/private.pem
+      JWT_PUBLIC_KEY_PATH: /run/secrets/public.pem
+    ports:
+      - "8080:8080"
+    volumes:
+      - type: bind
+        source: C:/capsula-secrets/private.pem
+        target: /run/secrets/private.pem
+        read_only: true
+      - type: bind
+        source: C:/capsula-secrets/public.pem
+        target: /run/secrets/public.pem
+        read_only: true
+    networks:
+      - capsula-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: capsula-frontend
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    networks:
+      - capsula-network
+    depends_on:
+      - backend
+
+networks:
+  capsula-network:
+    external: true
