@@ -163,6 +163,7 @@ class _FundoPainter extends CustomPainter {
     }
 
     // Faixa de varredura.
+    const corFundo = Color.fromARGB(255, 129, 175, 125);
     final faixa = (relogio.value * 12) % 1;
     final fy = faixa * (size.height + 160) - 160;
     canvas.drawRect(
@@ -172,14 +173,14 @@ class _FundoPainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            Cores.brasa.withValues(alpha: 0),
-            Cores.brasa.withValues(alpha: Cores.escura ? .06 : .07),
+            corFundo.withValues(alpha: 0),
+            corFundo.withValues(alpha: Cores.escura ? .06 : .07),
           ],
         ).createShader(Rect.fromLTWH(0, fy, size.width, 160)),
     );
     canvas.drawRect(
       Rect.fromLTWH(0, fy + 158, size.width, 2),
-      Paint()..color = Cores.brasa.withValues(alpha: Cores.escura ? .12 : .14),
+      Paint()..color = corFundo.withValues(alpha: Cores.escura ? .12 : .14),
     );
   }
 

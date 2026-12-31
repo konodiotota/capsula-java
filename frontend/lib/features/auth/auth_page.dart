@@ -127,7 +127,7 @@ class _AuthPageState extends State<AuthPage> {
                       const SizedBox(height: 14),
                       Text(
                         'Abra um chamado e acompanhe cada etapa até o atendimento.',
-                        style: Estilos.corpo(tamanho: 15, cor: Cores.creme),
+                        style: Estilos.corpo(tamanho: 15, cor: const Color.fromARGB(255, 129, 175, 125)),
                       ),
                       const SizedBox(height: 28),
                       formulario,
@@ -186,7 +186,7 @@ class _Apresentacao extends StatelessWidget {
                 constraints: const BoxConstraints(maxWidth: 460),
                 child: Text(
                   'Abra um chamado e acompanhe cada etapa até o atendimento.',
-                  style: Estilos.corpo(tamanho: 18, cor: Cores.creme),
+                  style: Estilos.corpo(tamanho: 18, cor: const Color.fromARGB(255, 129, 175, 125)),
                 ),
               ),
               const SizedBox(height: 40),
@@ -301,7 +301,7 @@ class _Formulario extends StatelessWidget {
           children: [
             Text(
               cadastro ? 'Criar conta' : 'Bem-vindo de volta',
-              style: Estilos.titulo(tamanho: 28, cor: Cores.brasa),
+              style: Estilos.titulo(tamanho: 28, cor: const Color(0xFF81C784)),
             ),
             const SizedBox(height: 8),
             Text(
@@ -390,6 +390,8 @@ class _Formulario extends StatelessWidget {
             ],
             const SizedBox(height: 24),
             FilledButton(
+              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2E4028),
+              foregroundColor: const Color.fromARGB(255, 129, 175, 125)),
               onPressed: enviando ? null : aoEnviar,
               child: enviando
                   ? SizedBox.square(
@@ -408,6 +410,9 @@ class _Formulario extends StatelessWidget {
                 cadastro
                     ? 'Já tenho conta. Entrar'
                     : 'Não tenho conta. Criar conta',
+                  style: const TextStyle(
+                    color:Color.fromARGB(255, 129, 175, 125)
+                  ),
               ),
             ),
             const SizedBox(height: 2),

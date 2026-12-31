@@ -25,7 +25,7 @@ public class AuthenticationExeptionHendler implements AuthenticationEntryPoint{
     }
     @Override
     public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException exception) throws IOException, ServletException{
-        ErrorResponseDTO erro = new ErrorResponseDTO(HttpStatus.UNAUTHORIZED.value(), "Não Autenticado", "Você precisa estar autenticado para acessar esse recurso.");
+        ErrorResponseDTO erro = new ErrorResponseDTO(HttpStatus.UNAUTHORIZED.value(), "Não Autenticado", "Usuario ou senha incorreto ou usuario não encontrado.");
 
         response.setStatus(HttpStatus.UNAUTHORIZED.value());
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);

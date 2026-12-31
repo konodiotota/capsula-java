@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/capsula_gateway.dart';
 import '../../domain/models.dart';
 import '../../theme/capsula_theme.dart';
-import 'package:flutter/foundation.dart';
 
 /// Texto de erro pronto para o usuário.
 String mensagemDeErro(Object erro) {

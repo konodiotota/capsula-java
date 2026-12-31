@@ -163,9 +163,9 @@ abstract final class Estilos {
     Color? cor,
     Color? sombra,
   }) {
-    final face = cor ?? (Cores.escura ? const Color(0xFFFF7A5C) : Cores.brasa);
+    final face = cor ?? (Cores.escura ? const Color(0xFF81C784) : const Color(0xFF81C784));
     final extrusao = sombra ??
-        (Cores.escura ? const Color(0xFF9E3520) : const Color(0xFF7A2410));
+        (Cores.escura ? const Color(0xFF1B5E20) : const Color(0xFF1B5E20));
     return titulo(tamanho: tamanho, cor: face).copyWith(
       height: .86,
       shadows: [
