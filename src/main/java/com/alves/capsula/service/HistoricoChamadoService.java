@@ -68,11 +68,13 @@ import com.alves.capsula.exception.RegraNegocioException;
         
         boolean ehAdministrador =usuarioLogado.getPerfil() == PerfilEnum.ADMINISTRADOR;
 
-        boolean ehSolicitante = usuarioId.equals(chamado.getSolicitante().getId());
+        boolean ehSolicitante = chamado.getSolicitante() != null && usuarioId.equals(chamado.getSolicitante().getId());
 
         boolean ehTecnico = chamado.getTecnico() != null && usuarioId.equals(chamado.getTecnico().getId());
 
-        if (!ehAdministrador && !ehSolicitante && !ehTecnico) {
+        boolean ehTecnicoComAcessoAoPendente = usuarioLogado.getPerfil() == PerfilEnum.TECNICO && chamado.getStatusChamado() == StatusChamadoEnum.PENDENTE;
+
+        if (!ehAdministrador && !ehSolicitante && !ehTecnico && !ehTecnicoComAcessoAoPendente) {
             throw new AcessoNegadoException("Usuario sem permissao para consultar historico");
         }
         return historicoChamadoRepository.findByChamado_Id(chamadoId).stream().map(this::converterParaDTO).toList();

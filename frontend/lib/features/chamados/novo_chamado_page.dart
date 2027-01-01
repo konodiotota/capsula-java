@@ -117,12 +117,12 @@ class _NovoChamadoPageState extends State<NovoChamadoPage> {
                     alignment: Alignment.centerLeft,
                     child: FilledButton(
                       onPressed: _enviando ? null : _enviar,
+                      style: FilledButton.styleFrom(backgroundColor: Color.fromARGB(255, 53, 114, 63)),
                       child: _enviando
                           ? SizedBox.square(
                               dimension: 22,
                               child: CircularProgressIndicator(
                                 strokeWidth: 3,
-                                color: Cores.sobreBrasa,
                               ),
                             )
                           : const Text('Abrir chamado'),

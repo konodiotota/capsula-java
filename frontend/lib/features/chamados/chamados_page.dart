@@ -241,6 +241,7 @@ class _ChamadosPageState extends State<ChamadosPage> {
                     bottom: 16,
                     child: FloatingActionButton.extended(
                       onPressed: () => _novo(dados),
+                      backgroundColor: Color(0xFF1B5E20),
                       icon: const Icon(Icons.add),
                       label: const Text('Abrir chamado'),
                     ),
@@ -313,8 +314,10 @@ class _Cabecalho extends StatelessWidget {
             const SizedBox(width: 6),
             FilledButton.icon(
               onPressed: aoNovo,
+              style: FilledButton.styleFrom(backgroundColor: const Color.fromARGB(255, 53, 114, 63)),
               icon: const Icon(Icons.add),
               label: const Text('Abrir chamado'),
+              
             ),
           ],
         ],
